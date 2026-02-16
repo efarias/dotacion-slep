@@ -1,0 +1,505 @@
+.
+├── AMÉRICA_DOTACIÓN
+│   └── DOT._AMÉRICA.xlsx
+├── ANTONIO_VARAS_DOTACIÓN
+│   └── DOT._ANTONIO_VARAS.xlsx
+├── ARCHIVOS MAESTROS
+│   ├── Copia de Jardines Infantiles.xlsx
+│   ├── Maestro Basica.xlsx
+│   ├── Maestro Colegio.xlsx
+│   ├── Maestro Liceo Técnico.xlsx
+│   └── Maestro Liceo.xlsx
+├── archivos.txt
+├── ARGENTINA_DOTACIÓN
+│   └── DOT._ARGENTINA.xlsx
+├── BAQUEDANO_DOTACIÓN
+│   └── DOT._BAQUEDANO.xlsx
+├── CARLOS_CONDELL_DOTACIÓN
+│   └── DOT._CARLOS_CONDELL.xlsx
+├── CASOS ESPECIALES
+│   ├── AGRICOLA
+│   │   ├── Casos Especiales - Cristian Pérez_250903_120105.pdf
+│   │   └── Casos Especiales - Viviana Cruz_250903_120308.pdf
+│   ├── AMÉRICA
+│   │   ├──  Mauricio Canchaya
+│   │   │   ├── Anexo 1 Mauricio Canchaya.pdf
+│   │   │   ├── DESCUENTOS POR AUSENCIAS LABORALES Y LICENCIAS MÉDICAS 2025.pdf
+│   │   │   ├── documentos 2022.pdf
+│   │   │   ├── INFORME INSPECTORA GENERAL.pdf
+│   │   │   ├── ORD. 252 MAURICIO CANCHAYA AUXILIAR ESCUELA.pdf
+│   │   │   └── ordinarios enviados el año 2024.pdf
+│   │   ├──  Teresa Ugrinovic
+│   │   │   ├── Anexo 1 TERESA Ugrinovic.pdf
+│   │   │   ├── INFORME ENVIADO EL AÑO 2024.pdf
+│   │   │   └── ordinario CASO ESPECIAL EDUCADORA DE PÁRVULOS.pdf
+│   │   ├── Alondra Pérez
+│   │   │   ├── ACTA DE ACUERDOS TOMADOS(1).pdf
+│   │   │   ├── ACTA DE ACUERDOS TOMADOS.pdf
+│   │   │   ├── Anexo 1 ALONDRA PÉREZ.pdf
+│   │   │   ├── ATRASOS REITERADOS.pdf
+│   │   │   ├── GOLPE ARBITRO(1).pdf
+│   │   │   ├── GOLPE ARBITRO(2).pdf
+│   │   │   ├── GOLPE ARBITRO.pdf
+│   │   │   ├── INFORME INSPECTORA GENERAL.pdf
+│   │   │   ├── MEMORANDUM 1.pdf
+│   │   │   ├── ORD. 0248 CASO ESPECIAL ALONDRA PÉREZ PROFESORA DE ED. FÍSICA.pdf
+│   │   │   └── PAUTA DE RETROALIMENTACIÓN.pdf
+│   │   ├── Diego Ramirez
+│   │   │   ├── Anexo 1 DIEGO RAMIREZ.pdf
+│   │   │   ├── LIQUIDACIONES DE SUELDO.pdf
+│   │   │   └── ORD. 257 PROFESOR DIEGO RAMIREZ (SUMARIO).pdf
+│   │   ├── Giovanna Cofre
+│   │   │   ├── Anexo 1 GIOVANNA COFRÉ.pdf
+│   │   │   ├── LICENCIAS MÉDICAS GIOVANA COFRE.pdf
+│   │   │   └── ORD. 250 CASO ESPECIAL ADMINISTRATIVA GIOVANNA COFRE.pdf
+│   │   ├── Jesyca Soto
+│   │   │   ├── Anexo 1 JESYCA SOTO.pdf
+│   │   │   ├── Antecedented de Denuncia_2025.pdf
+│   │   │   └── ORD. 251 TÉCNICO EN PÁRVULOS JESYCA SOTO.pdf
+│   │   ├── Jhonny Espinoza
+│   │   │   ├── ACTA DE ACUERDOS.pdf
+│   │   │   ├── Anexo 1 JHONNY ESPINOZA.pdf
+│   │   │   ├── ATRASOS JHONNY ESPINOZA.pdf
+│   │   │   ├── INFORME DE INSPECTORA GENERAL.pdf
+│   │   │   └── ORD. 258 JHONNY ESPINOZA MONITOR-TECNICO.pdf
+│   │   ├── Juan Carlos Román
+│   │   │   ├── Anexo 1 JUAN CARLOS ROMAN.pdf
+│   │   │   ├── COBRO DE ENTRADA A ESTUDIANTES, SI PREVIA AUTORIZACIÓN DE DIRECTORA.pdf
+│   │   │   ├── CONFLICTO EN TALLER CON FUNCIONARIOS POR COMENTARIOS DE ORIENTADOR.pdf
+│   │   │   ├── INFORME INSPECTORA GENERAL.pdf
+│   │   │   ├── ordinario 262 CASO ESPECIAL ORIENTADOR 2025.pdf
+│   │   │   ├── ORDINARIO Y ACTAS AÑO 2024.pdf
+│   │   │   ├── ORGANIZACIÓN DE TALLERES SIN AUTORIZACIÓN DE DIRECTORA Y SLEP.pdf
+│   │   │   └── SOLICITUD DE SECRETARIA PARA EL ORIENTADOR.pdf
+│   │   ├── Lidia Blanco
+│   │   │   ├── ACCIÓN FORMATIVA CON DOCENTE.pdf
+│   │   │   ├── Acta de reunion con casos de estudiantes y apoderados.pdf
+│   │   │   ├── Anexo 1 LIDIA BLANCO.pdf
+│   │   │   ├── CASO ESTUDIANTE TEA.pdf
+│   │   │   ├── CONFLICTO CON DOCENTE DISCUSIÓN A GRITOS.pdf
+│   │   │   ├── INFORME PSICÓLOGA.pdf
+│   │   │   ├── INFORME UTP.pdf
+│   │   │   ├── ORD. 0254 CASO ESPECIAL LIDIA BLANCO.pdf
+│   │   │   ├── Registro de acta y acuerdos de mediacion _ CON FUNCIONARIO MAURICIO CANCHAYA.pdf
+│   │   │   └── Reporte de conflictos con otros funcionarios.pdf
+│   │   ├── María Cisternas
+│   │   │   ├── Acta de Reuniones.pdf
+│   │   │   ├── Anexo 1 MARÍA CISTERNAS.pdf
+│   │   │   ├── Atrasos reiterados.pdf
+│   │   │   ├── INFORME INSPECTORA GENERAL.pdf
+│   │   │   └── ORD. 255 MARÍA CISTERNAS  AUXILIAR ESCUELA.pdf
+│   │   ├── Pablo Gutierrez
+│   │   │   ├── Anexo 1 PABLO GUTIERREZ.pdf
+│   │   │   ├── APODERADO CASI COLOCA DENUNCIA EN SUPERINTENDENCIA POR ERROR DE eNCARGADO DE CONVIVENCIA ESCOLAR.pdf
+│   │   │   ├── ATRASOS 2025.pdf
+│   │   │   ├── ENCARGADO DE CONVIVENCIA NO ABRE PROTOCOLO FRENTE A DENUNCIA.pdf
+│   │   │   ├── ENCARGADO DE CONVIVENCIA SOLICITA PAGO DE TRASLADOS CUANDO SE REALIZAN REUNIONES EXTERNAS.pdf
+│   │   │   ├── ENFERMEDAD LABORAL DEL FUNCIONARIO.pdf
+│   │   │   ├── ENTREGA DE FUNCIONES AL EQUIPO DE CONVIVENCIA, PARA MEJORAR TRABAJO DE EQUIPO.pdf
+│   │   │   ├── FUNCIONARIO COLOCA DENUNCIA A ESTUDIANTE POR POSIBLE CIBERBULLING.pdf
+│   │   │   ├── INFORME INSPECTORA GENERAL.pdf
+│   │   │   ├── INSISTENCIA Y MALA REACCIÓN POR NO DEJAR REALIZAR ATENCIONES  ONLINE DE ACHS EN SU HOGAR.pdf
+│   │   │   ├── mOLESTIA, POR NO RECIBIR TODOS LOS RECURSOS QUE ÉL QUERÍA.pdf
+│   │   │   ├── ORD. 259 PABLO GUTIERREZ ENCARGADO DE CONVIVENCIA.pdf
+│   │   │   └── UGALS INTERVIENE AL EQUIPO DE CONVIVENCIA ESCOLAR.pdf
+│   │   ├── Rita Flores
+│   │   │   ├── Anexo 1 RITA FLORES.pdf
+│   │   │   ├── INFORME UTP.pdf
+│   │   │   ├── ordinario 168 solicita cambio RITA FLORES 2024.pdf
+│   │   │   └── ordinario 262 CASO ESPECIAL RITA FLORES 2025.pdf
+│   │   └── Sebastian Otaiza
+│   │       ├── ACTA DE REUNIÓN CON EQUIPO DIRECTIVO Y PIE.pdf
+│   │       ├── Acta de reunion debido a reporte de educadora de párvulos.pdf
+│   │       ├── Anexo 1 SEBASTIAN OTAIZA.pdf
+│   │       ├── Atrasos reiterados Sebastian Otaiza.pdf
+│   │       ├── INFORME GESTIONADORA PIE.pdf
+│   │       ├── INFORME UTP.pdf
+│   │       ├── ORD. 249 CASO ESPECIAL FONOAUDIOLOGO SEBASTIAN OTAIZA.pdf
+│   │       └── Pauta de retroalimentacion Sebastian Otaiza.pdf
+│   ├── ARGENTINA
+│   │   └── Gino Kalise
+│   │       ├── Escanear 1.jpeg
+│   │       ├── Escanear 3.jpeg
+│   │       ├── Escanear 4.jpeg
+│   │       ├── Escanear 5.jpeg
+│   │       ├── Escanear 6.jpeg
+│   │       ├── Escanear 7.jpeg
+│   │       ├── Escanear 8.jpeg
+│   │       └── Escanear.jpeg
+│   ├── CENTENARIO
+│   │   ├── Alberto Navarro Mondaca.pdf
+│   │   ├── Daniela Sandoval Beniscelli.pdf
+│   │   ├── Fernando Espinoza Maldonado.pdf
+│   │   ├── Gino Santander López.pdf
+│   │   ├── Marco Arriagada Faust.pdf
+│   │   └── Skarhlett Manzanares Arancibia.pdf
+│   ├── ESPIGUITAS
+│   │   └── casoespecial
+│   │       ├── Correo de Servicio Local de Educación Pública de Chinchorro - Incumplimiento de plazos y documentos.pdf
+│   │       ├── Correo de Servicio Local de Educación Pública de Chinchorro - Profesora Especialista PIE.pdf
+│   │       ├── Correo de Servicio Local de Educación Pública de Chinchorro - Re_ informes de proceso corregidos.pdf
+│   │       ├── evidencia de no trabajo.pdf
+│   │       ├── Imagen de WhatsApp 2025-07-03 a las 11.12.26_db00ea88 (1).jpg
+│   │       ├── Imagen de WhatsApp 2025-07-03 a las 11.12.26_db00ea88 (2).jpg
+│   │       ├── Imagen de WhatsApp 2025-07-03 a las 11.12.43_9e3fff0f.jpg
+│   │       ├── MONITOREO Y SEGUIMIENTO - PROGRAMA INTEGRACIÓN ESCOLAR 2025.pdf
+│   │       └── oficio 46 veronica.pdf
+│   ├── GABRIELA MISTRAL
+│   │   ├── ASISTENCIA 2025 - JOCELYN HIDALGO.pdf
+│   │   ├── ASISTENCIA 2025 - NICOL JOP.pdf
+│   │   ├── CASO ESPECIAL JOCELYN HIDALGO.pdf
+│   │   ├── CASO ESPECIAL NICOL JOP.pdf
+│   │   ├── INFORME PROBLEMATIZACIÓN JOCELYN HIDALGO (1).pdf
+│   │   ├── INFORME PROBLEMATIZACIÓN NICOL JOP.pdf
+│   │   ├── Licencias médicas  Jocelyn Hidalgo.pdf
+│   │   └── Licencias médicas Nicol Jop.pdf
+│   ├── JARDIN INTI JALSU
+│   │   ├── Anexo 1.pdf
+│   │   ├── documentos de seguimiento caso Elizabeth Campos 2018 al 2025.pdf
+│   │   └── INFORME CASO ESPECIAL FUNCIONARIA.pdf
+│   ├── JARDIN SUEÑO DE ANGELITOS
+│   │   └── Karen Roco 
+│   │       ├── acta CAA nivel medio het, a cargo karen Roco, sin trabajar con equipo.pdf
+│   │       ├── acta CAA sala cuna menor, 04.05.2025, nivel nievo de Karen Roco.pdf
+│   │       ├── acta de entrega del nivel medio, educ. Karen Roco a directora. 08.06.2025.pdf
+│   │       ├── acta equipo convivencia 15.06.2025.pdf
+│   │       ├── acta equipo convivencia 20.05.2025.pdf
+│   │       ├── acta equipo convivencia 23.05.2025.pdf
+│   │       ├── acta nivel medio het. 26.05.25 estado entrega del nivel por karen Roco.pdf
+│   │       ├── acta nivel sc menor. 12.08 estado actual del nivel.pdf
+│   │       ├── actas enero, abril, mayo y junio referente a sitiaciones con funcionaria karen Roco, con funcionarias y apoderados..pdf
+│   │       ├── caso especial, formulario de solicitud Sueños de Angelitos 2025.pdf
+│   │       ├── Informe Prescripción Medidas (1)Kelly Lopez, hostilidad de la jefatura.pdf
+│   │       ├── ord. 034 ingreso denuncial Vals kelly lopez.pdf
+│   │       └── resolucion mutual enfermedad profesional Kelly Lopez.pdf
+│   ├── LUIS CRUZ MARTINEZ
+│   │   ├──  Alex Rodríguez
+│   │   │   ├── Antecedentes del caso Alex R.pdf
+│   │   │   └── casos especiales. ALEX.pdf
+│   │   ├── Arturo Hernandez
+│   │   │   ├── C. especiales ARTURO.pdf
+│   │   │   └── Registro de atención-2 (1).pdf
+│   │   ├── Barbara Fernandez
+│   │   │   ├── Bárbara Fernández.pdf
+│   │   │   └── casos especiales Bábara.pdf
+│   │   ├── Evelyn Nuñez Retamal
+│   │   │   └── Anexo 1 casos especiales.pdf
+│   │   └── Patricia Cejas
+│   │       ├── C. especiales PATRICIA.pdf
+│   │       ├── Consulta por funciones y metodología de trabajo del funcionario Carlos Henriquez.eml
+│   │       └── Encargada de Convivencia.pdf
+│   └── TUCAPEL
+│       ├── Claudia Aranda
+│       │   ├── CASOS ESPECIALES- claudia aranda.pdf
+│       │   └── CLAUDIA ARANDA (1).pdf
+│       └── Tobias Murtagh
+│           ├── ANTECEDENTES TOBIAS MURTAGH 2023.pdf
+│           ├── CASOS ESPECIALES- TOBIAS MURTAGH.pdf
+│           └── ORD N°225 - Tobias M (1).pdf
+├── CCL_DOTACIÓN
+│   └── DOT._CCL.xlsx
+├── CENTENARIO_DOTACIÓN
+│   └── DOT._CENTENARIO.xlsx
+├── CIEF_DOTACIÓN
+│   └── DOT._CIEF.xlsx
+├── CODPA_DOTACIÓN
+│   ├── Copia de DOT._LICEO_DE_CODPA, 23 de octubre, 5_10 p.m_.xlsx
+│   └── DOT._LICEO_DE_CODPA.xlsx
+├── COMERCIAL_DIURNO_DOTACIÓN
+│   └── DOT._COMERCIAL_DIURNO.xlsx
+├── COMERCIAL_NOCTURNO_DOTACIÓN
+│   ├── Copia de DOT._LICEO_COMERCIAL_NOCTURNO, 22 de octubre, 9_51 a.m_.xlsx
+│   └── DOT._LICEO_COMERCIAL_NOCTURNO.xlsx
+├── CONSOLIDADO DISTRIBUCIÓN HORARIA 2026.xlsx
+├── CONSOLIDADO HRS_.xlsx
+├── CONSOLIDADO_JARDINES_2026.xlsx
+├── consolidados_gp
+│   ├── Consolidado Destinaciones
+│   │   └── Consolidado_Destinaciones_Docentes.xlsx
+│   ├── Consolidado Ordinarios Supresión
+│   │   ├── Asistentes de la Educación.xlsx
+│   │   ├── Docentes Sup. Total.xlsx
+│   │   └── Oficio Supresión Parcial Docentes.xlsx
+│   ├── CONSOLIDADO_DOCENTES_2025.xlsx
+│   ├── CONSOLIDADO_DOCENTES_BASICA.xlsx
+│   ├── CONSOLIDADO_DOCENTES_COLEGIO.xlsx
+│   ├── CONSOLIDADO_DOCENTES_LICEO.xlsx
+│   ├── Doc. Generados CONTRATA BASICA
+│   │   ├── Documento - GUARACHI GARCÍA EDITH ALEJANDRA - 15947290-6.docx
+│   │   ├── Documento - JAMETT VICIDOMINI JAQUELINE DEL ROSARIO - 9288024-9.docx
+│   │   ├── Documento - LIRA DÍAZ CARLOS RAÚL - 11815601-3.docx
+│   │   ├── Documento - MORALES VIDAL JEFERSON LEANDRO ENRIQUE - 21013159-0.docx
+│   │   └── Documento - SALFATE MUÑOZ KARLA ANDREA - 9752595-1.docx
+│   ├── Doc. Generados CONTRATA COLEGIO
+│   │   ├── Documento - BASCONÉ VEGA CAROL NICOLE - 16107620-1(1).docx
+│   │   ├── Documento - BASCONÉ VEGA CAROL NICOLE - 16107620-1.docx
+│   │   ├── Documento - DÍAZ VARGAS MAURICIO LEONEL - 10679906-7.docx
+│   │   └── Documento - GALLEGUILLOS CERDA SANDRA XIMENA - 12831919-0.docx
+│   ├── Doc. Generados CONTRATA LICEO
+│   │   ├── Documento - BARRA ESPINOZA CARLOS ANDRÉS - 17012762-5.docx
+│   │   └── Documento - MORALES VILLARROEL IGNACIO JOSÉ - 18313258-K.docx
+│   ├── Doc. Generados DESTINACIONES
+│   │   ├── Documento - ABARCA VIDAL CRISTIAN ANDRÉS - 13864888-5.docx
+│   │   ├── Documento - ACOSTA ÁLVAREZ JAIME MAURICIO - 12210316-1.docx
+│   │   ├── Documento - ADASME QUISPE JACQUELINE LORETO - 15007532-7.docx
+│   │   ├── Documento - AGUAYO ROBLEDO SALLY JANET - 9427417-6.docx
+│   │   ├── Documento - ALVIÑA CONTRERAS NICOLE INELDA - 16770302-K.docx
+│   │   ├── Documento - ARANDA VALDÉS CLAUDIA ALEJANDRA - 12610689-0.docx
+│   │   ├── Documento - ARAVENA FIGUEROA CHRISTIAN LUIS - 10959136-K.docx
+│   │   ├── Documento - ARAYA RODRÍGUEZ JAIME FABIÁN - 11813548-2.docx
+│   │   ├── Documento - ARAYA VEGA ALEJANDRA MARYEL - 17432837-4.docx
+│   │   ├── Documento - ÁVALOS ADASME EVELYN MACARENA - 14104278-5.docx
+│   │   ├── Documento - BARRIENTOS MORALES VÍCTOR  ALFREDO - 10660699-4.docx
+│   │   ├── Documento - BERNALES BERNALES PATRICIO JAVIER - 9376512-5.docx
+│   │   ├── Documento - BLANCO CALLE LIDIA MAGDALENA - 10614479-6.docx
+│   │   ├── Documento - BOLAÑOS CHAIRO JANET - 9801849-2.docx
+│   │   ├── Documento - BRAVO HUMIRE LENKA ROMMY - 13005248-7.docx
+│   │   ├── Documento - BRITO BOLADOS DANIZA - 8136707-8.docx
+│   │   ├── Documento - CAMPANA GÓMEZ GUSTAVO ADOLFO - 15979778-3.docx
+│   │   ├── Documento - CARRASCO OÑATE ANDREA DE LAS MERCEDES - 9756526-0.docx
+│   │   ├── Documento - CARUS CONTRERAS ALEJANDRO SEBASTIAN - 16566733-6.docx
+│   │   ├── Documento - CAYO COLQUE ALDO CELIS - 15684083-1.docx
+│   │   ├── Documento - CEPEDA SOTO ELIZABETH - 13412681-7.docx
+│   │   ├── Documento - CONDORE CALLE CARMEN - 10500599-7.docx
+│   │   ├── Documento - CORVACHO TICONA RITA MARTA - 8396947-4.docx
+│   │   ├── Documento - CRUZ MEDALLA VIVIANA XIMENA - 16467990-K.docx
+│   │   ├── Documento - MAMANI VILCA JIMENA HAYDEE - 17369074-6.docx
+│   │   ├── Documento - MARCELO BARRIENTOS TERESA ELIANA - 9816379-4.docx
+│   │   ├── Documento - MARTÍNEZ CORRALES HERNALDO ANDRÉS - 15000668-6.docx
+│   │   ├── Documento - MENDOZA FLORES SILVIA EUSEBIA - 10497008-7.docx
+│   │   ├── Documento - MEZA BUSTOS VICTORIA CONSUELO - 12799846-9.docx
+│   │   ├── Documento - MILANÉS MONDACA GIGLIOLA MARÍA - 12053776-8.docx
+│   │   ├── Documento - MILANÉS MONDACA LUIS DANIEL - 6037012-5.docx
+│   │   ├── Documento - MIRANDA ORELLANA GUILLERMO ANTONIO - 7892965-0.docx
+│   │   ├── Documento - MONARES ROSSE JENNIFER FERNANDA - 16983798-8.docx
+│   │   ├── Documento - MONTERO MEDINA LUCRECIA ANA - 12211380-9.docx
+│   │   ├── Documento - MONTOYA PALACIOS ISAURA DEL CARMEN - 10104635-4.docx
+│   │   ├── Documento - MURTAGH IGLESIAS TOBÍAS NICOLÁS - 15694264-2.docx
+│   │   ├── Documento - NILO CORTEZ MARIO MARLON - 10561022-K.docx
+│   │   ├── Documento - OLIVARES SEGOVIA JANETTE GLORIA - 9138202-4.docx
+│   │   ├── Documento - ORREGO ARACENA JOSUI ISADORA - 12869303-3.docx
+│   │   ├── Documento - PARRA PARADA MARTA DENIS - 15699676-9.docx
+│   │   ├── Documento - QUISPE COCHACHI MARIA ESTHER - 22252304-4.docx
+│   │   ├── Documento - RAMOS CORTÉS MARCO ANTONIO - 7950253-7(1).docx
+│   │   ├── Documento - RAMOS CORTÉS MARCO ANTONIO - 7950253-7.docx
+│   │   ├── Documento - RETAMAL BOOCK PAMELA ALEJANDRA - 8283591-1.docx
+│   │   ├── Documento - RIVERA IBÁÑEZ CAROLINA ANTONIETA - 12962488-4.docx
+│   │   ├── Documento - RODRÍGUEZ VALDERRAMA ALEX RODOLFO - 13006923-1.docx
+│   │   ├── Documento - ROYO ARENAS SERGIO ANDRÉS - 15009071-7.docx
+│   │   ├── Documento - RUBIO MEDINA OLAYA AMELIA - 11611153-5.docx
+│   │   ├── Documento - SAAVEDRA ASISTIRI RUTH ELIZABETH - 13639647-1.docx
+│   │   ├── Documento - SOTOMAYOR SANTANDER PEDRO SEBASTIAN - 17368188-7.docx
+│   │   ├── Documento - TAPIA DURAN JAVIERA ALEJANDRA - 15949106-4.docx
+│   │   ├── Documento - TAPIA JIMÉNEZ CRISTIAN MARCELO - 12609158-3(1).docx
+│   │   ├── Documento - TAPIA JIMÉNEZ CRISTIAN MARCELO - 12609158-3(2).docx
+│   │   ├── Documento - TAPIA JIMÉNEZ CRISTIAN MARCELO - 12609158-3.docx
+│   │   └── Documento - TEJADA HINOJOSA CARLA CAMILI - 14104088-K.docx
+│   ├── Doc. Generados Oficios
+│   │   ├── Documento - ALEJANDRA INÉS VERGARA CORTÉS - 15979167-K.docx
+│   │   ├── Documento - CARLOS DIAZ HEREDIA - 7212127-9.docx
+│   │   ├── Documento - CAROL IVÓN CORTÉS DÍAZ - 13639521-1.docx
+│   │   ├── Documento - DARLING DESIREE DÍAZ JOHNSON - 17557346-1.docx
+│   │   ├── Documento - GODOY CAMPOS BÁRBARA ANDREA - 15908690-9.docx
+│   │   ├── Documento - HENRY ROBLEDO CAROLINA VICTORIA - 11610755-4.docx
+│   │   ├── Documento - IRMA FLORES TICONA - 4929954-0.docx
+│   │   ├── Documento - JOCELYN DANISA CALDERON CHEREAU - 13863296-2.docx
+│   │   ├── Documento - JORDANO NATALIO PACHECO FERRADA - 10986353-K.docx
+│   │   ├── Documento - LAVÍN CUEVAS NATALIA JENIFFER - 16283695-1.docx
+│   │   ├── Documento - MARIA LUISA ARAYA VALENZUELA - 18199881-4.docx
+│   │   ├── Documento - MARISOL ANDUINA MAIBE VILCHES - 9837888-K.docx
+│   │   ├── Documento - MIRIAM RUTH DIAZ JOHNSON - 6421693-7.docx
+│   │   ├── Documento - ORTEGA CÁRDENAS SEGUNDO MAURICIO - 16269308-5.docx
+│   │   ├── Documento - PATRICIA FERNANDOIS CANALES - 8462119-6.docx
+│   │   ├── Documento - RIGOBERTO PALOMINO ROMERO - 9517930-4.docx
+│   │   ├── Documento - RODRIGUEZ ROJAS DIANA CAROLINA - 16773221-6.docx
+│   │   ├── Documento - ROJAS CANTO LETICIA BEATRIZ - 6958536-1.docx
+│   │   ├── Documento - ROMERO CURILLAN ELIZABETH CAROLINA - 16633698-8.docx
+│   │   ├── Documento - SALAZAR SALAZAR ROXANNA DEL CARMEN - 12982362-3.docx
+│   │   └── Documento - SONIA ALBINA OLIVARES BARAÑADOS - 13866664-6.docx
+│   ├── Doc. Generados Oficios Docente
+│   │   ├── Documento - AGUAYO TAMSEC CLAUDIA VICTORIA - 8267878-6.docx
+│   │   ├── Documento - ALBIÑA OCHOA SILVIA MIRTA - 6046633-5.docx
+│   │   ├── Documento - ALZAMORA TAPIA SONIA MERCEDES - 8888859-6.docx
+│   │   ├── Documento - CASTRO CHALLAPA EDUARDO JESÚS - 6715100-3.docx
+│   │   ├── Documento - DÍAZ URQUIETA ROLANDO IVÁN - 6720663-0.docx
+│   │   ├── Documento - ECHEVERS AGUILA JEANETTE XIMENA - 8773111-1.docx
+│   │   ├── Documento - FERNÁNDEZ LLERENA JEAN MAGGIE ANN - 12610681-5.docx
+│   │   ├── Documento - FERNÁNDEZ OLIVARES FERNANDO LEONEL - 5769684-2.docx
+│   │   ├── Documento - FLORES CHAVEZ RITA DEL ROSARIO - 5305758-6.docx
+│   │   ├── Documento - GARCÍA NÚÑEZ ISABEL DEL PILAR - 9068699-2.docx
+│   │   ├── Documento - MELÉNDEZ CAÑIPA LISSETTE MYRIAM - 7295287-1.docx
+│   │   ├── Documento - MILES ANDRADE AMANDA DEL TRÁNSITO - 7302817-5.docx
+│   │   ├── Documento - QUINTANILLA MUÑOZ GUILLERMO ALFONSO - 6240258-K.docx
+│   │   ├── Documento - VARGAS GONZÁLEZ RICARDO JUVENAL - 11611979-K.docx
+│   │   ├── Documento - YEPSEN NEIRA EINER WALTER - 7508088-3.docx
+│   │   └── Documento - ZAMORANO RIQUELME VIVIANA DEL CARMEN - 10290388-9.docx
+│   ├── Formatos Contrata
+│   │   ├── Codigo Fuente SCRIPTS.docx
+│   │   ├── CONTRATA DOCENTE (BASICA) 2026.docx
+│   │   ├── CONTRATA DOCENTE (COLEGIO) 2026.docx
+│   │   ├── CONTRATA DOCENTE (MEDIA) 2026.docx
+│   │   ├── Formato Destinaciones
+│   │   │   └── Formato_Destinación.docx
+│   │   ├── Formatos Ordinarios
+│   │   │   ├── Ord. Notifica REX Asistentes.docx
+│   │   │   └── Ord. Notifica REX Docentes.docx
+│   │   └── Respaldo Total.xlsx
+│   ├── Ord. Notificación docente_Sin confianza_2026.docx
+│   └── resoluciones
+│       ├── config.json
+│       ├── doc
+│       │   └── manual_de_uso.md
+│       ├── formatos_contrata
+│       │   ├── contrata_docente_basica_2026.docx
+│       │   ├── contrata_docente_colegio_2026.docx
+│       │   └── contrata_docente_media_2026.docx
+│       ├── generar_resoluciones.py
+│       ├── inputs
+│       │   ├── consolidado_docentes_basica.xlsx
+│       │   ├── consolidado_docentes_colegio.xlsx
+│       │   └── consolidado_docentes_liceo.xlsx
+│       ├── logs
+│       │   ├── resumen_20260209_171614_849_p95059.csv
+│       │   ├── resumen_20260211_090046_080_p6603.csv
+│       │   ├── resumen_20260211_090100_710_p6676.csv
+│       │   ├── resumen_20260211_091542_012_p9258.csv
+│       │   ├── resumen_20260211_091547_984_p9321.csv
+│       │   ├── resumen_20260211_091552_022_p9349.csv
+│       │   ├── resumen_20260211_091559_757_p9421.csv
+│       │   ├── resumen_20260211_091606_137_p9478.csv
+│       │   └── resumen_20260211_091612_684_p9552.csv
+│       ├── __pycache__
+│       │   └── generar_resoluciones.cpython-313.pyc
+│       ├── README.md
+│       └── salidas
+│           ├── docx
+│           │   ├── basica_2026
+│           │   │   ├── 13862824-8_alvarez_ramirez_cristian_andres_escuela_america.docx
+│           │   │   └── 15005855-4_alave_flores_amelia_lucia_escuela_america.docx
+│           │   ├── colegio_2026
+│           │   └── liceo_2026
+│           └── pdf
+│               ├── basica_2026
+│               │   └── 15005855-4_alave_flores_amelia_lucia_escuela_america.pdf
+│               ├── colegio_2026
+│               └── liceo_2026
+├── Copia de CONSOLIDADO DISTRIBUCIÓN HORARIA 2026.xlsx
+├── DARIO_SALAS_DOTACIÓN
+│   └── DOT._DARIO_SALAS.xlsx
+├── Documento - BARRIENTOS MORALES VÍCTOR  ALFREDO - 10660699-4.docx
+├── Documento - BOLAÑOS CHAIRO JANET - 9801849-2.docx
+├── Documento - BRAVO HUMIRE LENKA ROMMY - 13005248-7.docx
+├── Documento - FLORES CHAVEZ RITA DEL ROSARIO - 5305758-6.docx
+├── Documento - GARCÍA NÚÑEZ ISABEL DEL PILAR - 9068699-2.docx
+├── Documento - MELÉNDEZ CAÑIPA LISSETTE MYRIAM - 7295287-1.docx
+├── dotacion@epchinchorro.cl1754600315.jpg
+├── ESMERALDA_DOTACIÓN
+│   └── DOT._ESMERALDA.xlsx
+├── ESPAÑA_DOTACIÓN
+│   └── DOT._ESPAÑA.xlsx
+├── FRANCIA_DOTACIÓN
+│   └── DOT_FRANCIA.xlsx
+├── GABIELA_MISTRAL_DOTACIÓN
+│   └── DOT._GABRIELA_MISTRAL.xlsx
+├── Generador Contrata Básica.json
+├── generador_consolidado_jardines.py
+├── Generadores y Carpetas Documentos.xlsx
+├── Generar Documento Colegio.json
+├── Generar Documentos COLEGIO.json
+├── GRANADEROS_PUTRE_DOTACIÓN
+│   └── DOT._GRANADEROS_PUTRE.xlsx
+├── HUMBERTO_VALENZUELA_DOTACIÓN
+│   └── DOT._HUMBERTO_VALENZUELA_G_.xlsx
+├── IGNACIO_CARRERA_DOTACIÓN
+│   └── DOT._IGNACIO_CARRERA.xlsx
+├── ISRAEL_DOTACIÓN
+│   └── DOT._ISRAEL.xlsx
+├── JARDINES INFANTILES SLEPCH
+│   ├── Jardin_Infantil_Arcoiris.xlsx
+│   ├── Jardín_Infantil_Carita_de_Sol.xlsx
+│   ├── Jardín_Infantil_Estrellitas_del_Saber.xlsx
+│   ├── Jardín_Infantil_Inti_Jalsu.xlsx
+│   ├── Jardín_Infantil_Mazorquita.xlsx
+│   ├── Jardín_Infantil_Mi_Rinconcito_Feliz.xlsx
+│   ├── Jardin_Infantil_Mis_Primeros_Pasos.xlsx
+│   ├── Jardín_Infantil_Payachatas.xlsx
+│   ├── Jardín_Infantil_Sueño_de_Angelitos.xlsx
+│   ├── Jardín_Infantil_Suma_Panqaritas.xlsx
+│   └── Jardín_Infantil_Uruchi_Amaya.xlsx
+├── JORGE_ALESSANDRI_DOTACIÓN
+│   └── DOT._JAR.xlsx
+├── JOSE_M_CARRERA_DOTACIÓN
+│   └── DOT._JOSE_M_CARRERA.xlsx
+├── JOVINA_NARANJO_DIURNO_DOTACIÓN
+│   └── DOT._LICEO_JOVINA_NARANJO.xlsx
+├── JOVINA_NARANJO_NOCTURNO_DOTACIÓN
+│   └── DOT._JOVINA_NARANJO_NOCTURNO.xlsx
+├── JUAN_JOSE_SAN_MARTIN_DOTACIÓN
+│   └── DOT._JJSANMARTÍN.xlsx
+├── LAS_ESPIGUITAS_DOTACIÓN
+│   └── DOT._LAS_ESPIGUITAS.xlsx
+├── LICEO_AGRICOLA_DOTACIÓN
+│   └── DOT._LICEO_AGRÍCOLA.xlsx
+├── LICEO_ARTÍSTICO_DOTACIÓN
+│   └── DOT._LICEO_ARTÍSTICO.xlsx
+├── LUIS_CRUZ_MARTINEZ_DOTACIÓN
+│   └── DOT._LUIS_CRUZ_MARTINEZ.xlsx
+├── MANUEL RODRIGUEZ_DOTACIÓN
+│   └── DOT._MANUEL_RODRIGUEZ.xlsx
+├── OCTAVIO_PALMA_DOTACIÓN
+│   └── DOT._OCTAVIO_PALMA.xlsx
+├── PABLO_NERUDA_DOTACIÓN
+│   └── DOT._PABLO_NERUDA.xlsx
+├── PAMPA_ALGODONAL_DOTACIÓN
+│   └── DOT._PAMPA_ALGODONAL.xlsx
+├── PEDRO_GUTIERREZ_DOTACIÓN
+│   └── DOT._PEDRO_GUTIERREZ.xlsx
+├── PEDRO_LAGOS_DOTACIÓN
+│   └── DOT._PEDRO_LAGOS.xlsx
+├── POLITECNICO DOTACIÓN
+│   └── DOT._POLITECNICO.xlsx
+├── POLITECNICO_NOCTURNO_DOTACIÓN
+│   └── DOT._LICEO_POLITECNICO_NOCTURNO.xlsx
+├── Proceso Dotación Docente.xlsx
+├── __pycache__
+│   └── generador_consolidado_jardines.cpython-313.pyc
+├── RANCAGUA_DOTACIÓN
+│   └── DOT._REG._RANCAGUA.xlsx
+├── Respaldo CONSOLIDADO HRS_.xlsx
+├── RICARDO_OLEA_DOTACIÓN
+│   └── DOT._RICARDO_OLEA.xlsx
+├── RICARDO_SILVA_DOTACIÓN
+│   └── DOT._RICARDO_SILVA_DIURNA.xlsx
+├── RICARDO_SILVA_NOCTURNO_DOTACIÓN
+│   └── DOT._RICARDO_SILVA_NOCTURNO.xlsx
+├── ROMULO_PEÑA_DOTACIÓN
+│   └── DOT._ROMULO_PEÑA.xlsx
+├── RURALES UNIDOCENTES
+│   ├── ANCOLACANE_DOT.xlsx
+│   ├── CAMARONES_DOT.xlsx
+│   ├── CHACA_DOT.xlsx
+│   ├── CHISLLUMA_DOT.xlsx
+│   ├── CHITITA_DOT.xlsx
+│   ├── CHUJLLUTA_DOT.xlsx
+│   ├── COBIJA_DOT.xlsx
+│   ├── COLPITAS_DOT.xlsx
+│   ├── COSAPILLA_DOT.xlsx
+│   ├── CUYA_DOT.xlsx
+│   ├── EL_MARQUEZ_TICNAMAR_DOT.xlsx
+│   ├── ESQUIÑA_DOT.xlsx
+│   ├── GUACOYO_DOT.xlsx
+│   ├── GUAÑACAGUA_DOT.xlsx
+│   ├── HUMAPALCA_DOT.xlsx
+│   ├── ILLAPATA_DOT.xlsx
+│   ├── LOS_ALAMOS_MURMUNTANI_DOT.xlsx
+│   ├── MAESTRO.xlsx
+│   ├── MOLINO_DOT.xlsx
+│   ├── PAYACHATAS_CAQUENA_DOT.xlsx
+│   ├── SAN_FRANCISCO_DE_ASIS_SOCOROMA.xlsx
+│   └── SAN_SANTIAGO_BELEN_DOT.xlsx
+├── TUCAPEL_DOTACIÓN
+│   └── DOT_TUCAPEL.xlsx
+└── VISVIRI_DOTACIÓN
+    └── DOT._VISVIRI.xlsx
+
+110 directories, 393 files

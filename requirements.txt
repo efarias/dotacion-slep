@@ -1,0 +1,26 @@
+# Proyecto Techo Horario SLEP Chinchorro
+# Dependencias Python
+
+# Procesamiento de datos
+pandas>=2.0.0
+numpy>=1.24.0
+openpyxl>=3.1.0
+
+# Generación de documentos
+python-docx>=0.8.11
+reportlab>=4.0.0
+
+# Validaciones
+rut-chile>=1.0.0
+
+# Utilidades
+python-dateutil>=2.8.2
+pytz>=2023.3
+
+# CLI y logging
+click>=8.1.0
+colorama>=0.4.6
+
+# Testing (opcional)
+pytest>=7.4.0
+pytest-cov>=4.1.0

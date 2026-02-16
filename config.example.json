@@ -1,0 +1,97 @@
+{
+  "descripcion": "Configuración del proyecto Techo Horario SLEP Chinchorro",
+  "version": "1.0.0",
+  
+  "rutas": {
+    "data_input": "./data",
+    "establecimientos": "./data/establecimientos",
+    "templates": "./templates",
+    "output": "./output",
+    "consolidados": "./output/consolidados",
+    "resoluciones": "./output/resoluciones",
+    "logs": "./logs"
+  },
+  
+  "establecimientos": {
+    "total": 75,
+    "archivo_lista": "./data/lista_establecimientos.txt",
+    "formato_nombre_carpeta": "EEEE_{codigo}_{nombre}"
+  },
+  
+  "categorias": {
+    "docentes": {
+      "nombre_archivo_entrada": "planilla_docentes.xlsx",
+      "hoja_excel": "Docentes",
+      "script_consolidacion": "consolidar_docentes.py"
+    },
+    "asistentes": {
+      "nombre_archivo_entrada": "planilla_asistentes.xlsx",
+      "hoja_excel": "Asistentes",
+      "script_consolidacion": "consolidar_asistentes.py"
+    },
+    "junji": {
+      "nombre_archivo_entrada": "planilla_junji.xlsx",
+      "hoja_excel": "JUNJI",
+      "script_consolidacion": "consolidar_junji.py",
+      "subcategorias": [
+        "Educadora Encargada de Jardín",
+        "Educadora Parvularia",
+        "Técnico Parvularia"
+      ]
+    }
+  },
+  
+  "validaciones": {
+    "validar_rut": true,
+    "validar_horas_maximas": true,
+    "horas_maximas_docente": 44,
+    "horas_maximas_asistente": 44,
+    "horas_maximas_junji": 44,
+    "permitir_duplicados_rut": false
+  },
+  
+  "output": {
+    "formato_consolidado": "xlsx",
+    "formato_resoluciones": "docx",
+    "prefijo_archivos": "SLEP_Chinchorro_",
+    "incluir_timestamp": true
+  },
+  
+  "templates": {
+    "resolucion_contrato": "./templates/resolucion_contrato.docx",
+    "resolucion_despido": "./templates/resolucion_despido.docx",
+    "anexo_base": "./templates/anexo_base.docx"
+  },
+  
+  "logging": {
+    "nivel": "INFO",
+    "archivo_log": "./logs/proceso.log",
+    "formato": "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  },
+  
+  "backup": {
+    "carpetas_backup": [
+      "data",
+      "planillas",
+      "establecimientos"
+    ],
+    "destino_backup": "./backups",
+    "dias_retencion": 30,
+    "comprimir_por_defecto": false,
+    "tamaño_max_advertencia_mb": 500
+  },
+
+  "sync": {
+    "remote_name": "gdrive_slep",
+    "remote_path": "",
+    "filtros": "./src/filter-rules.txt",
+    "mapeo": {
+      "dotacion": "data/establecimientos",
+      "rurales": "data/rurales_unidocente",
+      "jardines": "data/jardines",
+      "maestros": "data/maestros",
+      "consolidados_gp": "data/consolidados_gp",
+      "consolidados_raiz": "data/consolidados"
+    }
+  }
+}

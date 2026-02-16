@@ -1,0 +1,46 @@
+# Systemd Service - Sincronización Google Drive SLEP
+# =================================================
+# Ubicación: /etc/systemd/system/sync-drive-slep.service
+#
+# IMPORTANTE: Ajusta User, Group y las rutas según tu sistema
+#
+# Instalación:
+# 1. sudo cp sync-drive-slep.service /etc/systemd/system/
+# 2. sudo cp sync-drive-slep.timer /etc/systemd/system/
+# 3. sudo systemctl daemon-reload
+# 4. sudo systemctl enable sync-drive-slep.timer
+# 5. sudo systemctl start sync-drive-slep.timer
+
+[Unit]
+Description=Sincronización Google Drive SLEP Chinchorro
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+
+# IMPORTANTE: Cambia estos valores según tu usuario y proyecto
+User=efarias
+Group=efarias
+
+ExecStart=/home/efarias/proyectos/dotacion-slep/src/utils/sync_drive_auto.sh
+
+# Configuración de entorno
+Environment="PATH=/usr/local/bin:/usr/bin:/bin"
+WorkingDirectory=/home/efarias/proyectos/dotacion-slep
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=sync-drive-slep
+
+# Reintentos en caso de fallo
+Restart=on-failure
+RestartSec=5min
+
+# Seguridad
+PrivateTmp=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

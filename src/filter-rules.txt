@@ -1,0 +1,79 @@
+# Configuración Avanzada de rclone para Sincronización Drive
+# ===========================================================
+# Ubicación: ~/.config/rclone/filter-rules.txt
+# Uso: rclone sync ... --filter-from ~/.config/rclone/filter-rules.txt
+
+# ===== INCLUIR SOLO ARCHIVOS NECESARIOS =====
+
+# Incluir archivos Excel
++ *.xlsx
++ *.xls
++ *.xlsm
+
+# Incluir archivos CSV (por si acaso)
++ *.csv
+
+# Incluir PDFs de documentación
++ *.pdf
+
+# Incluir documentos Word (resoluciones)
++ *.docx
+
+# Incluir archivos de texto con información
++ *.txt
++ README.md
+
+# ===== EXCLUIR ARCHIVOS TEMPORALES Y BASURA =====
+
+# Archivos temporales de Excel
+- ~$*.xlsx
+- ~$*.xls
+- ~$*.doc*
+
+# Archivos de bloqueo
+- .~lock.*
+- *.tmp
+- *.temp
+
+# Archivos de sistema
+- .DS_Store
+- Thumbs.db
+- desktop.ini
+
+# Carpetas de sistema
+- .git/
+- __pycache__/
+- __MACOSX/
+- .Trash-*/
+
+# Archivos de backup automático
+- *.bak
+- *.backup
+- *~
+
+# Archivos grandes innecesarios
+- *.zip
+- *.rar
+- *.7z
+- *.tar.gz
+
+# ===== EXCLUIR CARPETAS ESPECÍFICAS =====
+
+# Casos especiales (se trabajan directo en Drive)
+- /CASOS ESPECIALES/
+
+# Carpetas de versiones antiguas (si existen)
+- /Antiguos/
+- /Backup/
+- /Old/
+- /Archive/
+
+# Carpetas temporales
+- /temp/
+- /tmp/
+
+# ===== NOTAS =====
+# + significa incluir
+# - significa excluir
+# El orden importa: las reglas se evalúan de arriba hacia abajo
+# Para probar filtros: rclone ls remote: --filter-from filter-rules.txt --dry-run

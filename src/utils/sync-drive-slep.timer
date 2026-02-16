@@ -1,0 +1,35 @@
+# Systemd Timer - Sincronización Google Drive SLEP
+# =================================================
+# Ubicación: /etc/systemd/system/sync-drive-slep.timer
+# 
+# Este timer ejecuta la sincronización cada 2 horas durante horario laboral
+
+[Unit]
+Description=Timer para sincronización Google Drive SLEP
+Requires=sync-drive-slep.service
+
+[Timer]
+# Ejecutar cada 2 horas entre 08:00 y 18:00
+# Ajusta según tus necesidades
+
+# Opción 1: Cada 2 horas (recomendado)
+OnCalendar=*-*-* 08,10,12,14,16,18:00:00
+
+# Opción 2: Cada hora durante horario laboral (más frecuente)
+# OnCalendar=*-*-* 08..18:00:00
+
+# Opción 3: Solo al inicio del día y al medio día
+# OnCalendar=*-*-* 08:00:00
+# OnCalendar=*-*-* 12:00:00
+
+# Opción 4: Cada 30 minutos (muy frecuente)
+# OnCalendar=*-*-* *:00,30:00
+
+# Si se pierde una ejecución, ejecutar al reiniciar
+Persistent=true
+
+# Delay aleatorio de hasta 5 minutos para evitar sobrecarga
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target
