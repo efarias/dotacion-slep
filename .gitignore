@@ -1,0 +1,268 @@
+# ============================================
+# .gitignore - Proyecto Techo Horario SLEP
+# ============================================
+# Proyecto: Automatización Techo Horario SLEP Chinchorro
+# Autor: Eduardo Farías Reyes
+# Descripción: Ignora datos sensibles, outputs y archivos temporales
+# ============================================
+
+# ===== DATOS SENSIBLES - NUNCA VERSIONAR =====
+# Planillas Excel con información personal de funcionarios
+data/
+datos/
+planillas/
+establecimientos/
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.csv
+
+# Consolidados generados
+consolidados/
+consolidado_*.xlsx
+consolidado_*.xls
+
+# ===== OUTPUTS Y ARCHIVOS GENERADOS =====
+# Resoluciones y documentos generados automáticamente
+output/
+outputs/
+resoluciones/
+resoluciones_generadas/
+documentos_generados/
+anexos_generados/
+*.pdf
+
+# Reportes y logs
+reportes/
+logs/
+*.log
+*.log.*
+
+# Archivos temporales de procesamiento
+temp/
+tmp/
+cache/
+
+# ===== CONFIGURACIÓN LOCAL =====
+# Archivos de configuración con rutas específicas del usuario
+config.json
+config.local.json
+.env
+.env.local
+.env.production
+
+# Credenciales y secretos
+secrets/
+credentials/
+*.key
+*.pem
+
+# ===== PYTHON =====
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Jupyter Notebook
+.ipynb_checkpoints
+*.ipynb
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# poetry
+poetry.lock
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Pytest
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# pytype static type analyzer
+.pytype/
+
+# Cython debug symbols
+cython_debug/
+
+# ===== IDEs Y EDITORES =====
+# VSCode
+.vscode/
+.vscode/*
+!.vscode/settings.json.example
+!.vscode/launch.json.example
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+.idea_modules/
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+*.swp
+*.swo
+*~
+.vim/
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+
+# ===== SISTEMAS OPERATIVOS =====
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.directory
+.Trash-*
+.nfs*
+
+# ===== BACKUPS =====
+# Archivos de respaldo (se gestionan fuera del repo)
+backups/
+backup_*/
+*.bak
+*.backup
+*.old
+*.orig
+
+# ===== DOCUMENTOS OFFICE TEMPORALES =====
+# Archivos temporales de Microsoft Office
+~$*.doc*
+~$*.xls*
+~$*.ppt*
+
+# Archivos de bloqueo de LibreOffice
+.~lock.*
+
+# ===== BASES DE DATOS =====
+# Bases de datos locales de testing
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# ===== OTROS =====
+# Archivos comprimidos de respaldo
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# Archivos de medios grandes
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Node modules (si usas herramientas JS)
+node_modules/
+package-lock.json
+
+# ============================================
+# NOTA IMPORTANTE:
+# Las plantillas DOCX en la carpeta templates/
+# SÍ deben versionarse ya que son parte del código
+# ============================================
