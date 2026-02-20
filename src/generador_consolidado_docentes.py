@@ -24,6 +24,7 @@ from openpyxl import Workbook, load_workbook
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 SHEET_DOCENTES_CANDIDATES = ["4.Docentes", "3.Docentes"]
+SHEET_PARVULARIA_KEYWORD = "parvularia"
 SHEET_RESUMEN = "1.Resumen 2025"
 OUTPUT_PATTERN = "CONSOLIDADO_DOCENTES_{anio}.xlsx"
 
@@ -195,13 +196,24 @@ def find_first_data_row(ws) -> int:
 
 
 def find_hours_start_col(ws) -> Optional[int]:
-    """Busca dinámicamente la columna donde empieza 'HORAS E. BÁSICA' en fila 7."""
+    """Busca dinámicamente la columna donde empieza 'HORAS E. BÁSICA 2026' en fila 7.
+
+    Busca primero con '2026'; si no encuentra, busca solo 'horas' + 'basica'
+    tomando la última coincidencia (la de 2026 suele estar después de la de 2025).
+    """
     row7 = list(ws.iter_rows(min_row=7, max_row=7, min_col=1, values_only=True))[0]
+    # Buscar con año 2026 explícito
+    for idx, value in enumerate(row7):
+        normalized = normalize_text(value)
+        if "horas" in normalized and "basica" in normalized and "2026" in normalized:
+            return idx + 1
+    # Fallback: tomar la última coincidencia de "horas" + "basica"
+    last_match = None
     for idx, value in enumerate(row7):
         normalized = normalize_text(value)
         if "horas" in normalized and "basica" in normalized:
-            return idx + 1  # 1-indexed
-    return None
+            last_match = idx + 1
+    return last_match
 
 
 def calcular_modalidad(hours: dict) -> str:
@@ -247,6 +259,180 @@ def is_vacancy(rut: str) -> bool:
     return upper.startswith("NN") or upper.startswith("S/") or not any(c.isdigit() for c in upper)
 
 
+def find_parvularia_sheet(wb):
+    """Busca la hoja de parvularia por nombre (puede ser '6.Parvularia', '5.Parvularia', etc.)."""
+    for name in wb.sheetnames:
+        if SHEET_PARVULARIA_KEYWORD in name.lower():
+            return wb[name], name
+    return None, None
+
+
+def find_parvularia_hours_col(ws) -> Optional[int]:
+    """Busca la columna donde empieza 'HORAS E. PRE-BASICA 2026' en fila 5."""
+    row5 = list(ws.iter_rows(min_row=5, max_row=5, min_col=1, values_only=True))[0]
+    for idx, value in enumerate(row5):
+        normalized = normalize_text(value)
+        if "horas" in normalized and "basica" in normalized and "2026" in normalized:
+            return idx + 1  # 1-indexed
+    return None
+
+
+def find_parvularia_gestion_columns(ws) -> Dict[str, int]:
+    """Busca columnas de gestión en fila 6 para parvularia."""
+    row6 = list(ws.iter_rows(min_row=6, max_row=6, min_col=1, values_only=True))[0]
+    found: Dict[str, int] = {}
+    for idx, value in enumerate(row6):
+        normalized = normalize_text(value)
+        if not normalized:
+            continue
+        for key, search_text in GESTION_COLUMNS.items():
+            if search_text in normalized:
+                if key == "horas_2025" or key not in found:
+                    found[key] = idx + 1
+    return found
+
+
+def read_parvularia(file_path: Path, establecimiento: str) -> List[List[object]]:
+    """Extrae los registros de parvularia de un archivo Excel."""
+    wb = load_workbook(file_path, data_only=True, read_only=True)
+
+    ws, sheet_name = find_parvularia_sheet(wb)
+    if ws is None:
+        wb.close()
+        return []
+
+    if not establecimiento:
+        establecimiento = get_establecimiento(wb)
+    if not establecimiento:
+        establecimiento = establecimiento_from_path(file_path)
+
+    # Buscar columna de inicio de horas 2026
+    col_start = find_parvularia_hours_col(ws)
+    if col_start is None:
+        wb.close()
+        return []
+
+    # Offsets de parvularia: PIE Tit/AC, SEP Tit/AC, GENERAL Tit/AC, TOTAL
+    # Estructura: col_start+0=PIE Tit, +1=PIE AC, +2=SEP Tit, +3=SEP AC,
+    #             +4=GENERAL Tit, +5=GENERAL AC, +6=TOTAL
+    parv_offsets = {
+        "pie_tit":     0,
+        "pie_ac":      1,
+        "sep_tit":     2,
+        "sep_ac":      3,
+        "general_tit": 4,
+        "general_ac":  5,
+        "total":       6,
+    }
+
+    # Buscar columnas de gestión en fila 6
+    gestion_cols = find_parvularia_gestion_columns(ws)
+
+    max_col_hours = col_start + max(parv_offsets.values())
+    max_col_gestion = max(gestion_cols.values()) if gestion_cols else 0
+    max_col = max(max_col_hours, max_col_gestion)
+
+    # Datos desde fila 8, una fila por persona (sin stride)
+    all_rows = list(ws.iter_rows(
+        min_row=8, max_row=ws.max_row,
+        min_col=1, max_col=max_col,
+        values_only=True,
+    ))
+    wb.close()
+
+    records: List[List[object]] = []
+
+    for row in all_rows:
+        if row is None:
+            continue
+
+        rut_raw = row[COL_RUT - 1] if len(row) >= COL_RUT else None
+        rut = clean_rut(rut_raw)
+        if not rut or is_vacancy(rut):
+            continue
+
+        nombre = str(row[COL_NAME - 1]).strip() if row[COL_NAME - 1] else ""
+        tipo_funcion = str(row[COL_TIPO_FN - 1]).strip() if len(row) >= COL_TIPO_FN and row[COL_TIPO_FN - 1] else ""
+
+        # Extraer horas
+        pie_tit = parse_number(row[col_start - 1 + parv_offsets["pie_tit"]] if len(row) > col_start - 1 + parv_offsets["pie_tit"] else None)
+        pie_ac = parse_number(row[col_start - 1 + parv_offsets["pie_ac"]] if len(row) > col_start - 1 + parv_offsets["pie_ac"] else None)
+        sep_tit = parse_number(row[col_start - 1 + parv_offsets["sep_tit"]] if len(row) > col_start - 1 + parv_offsets["sep_tit"] else None)
+        sep_ac = parse_number(row[col_start - 1 + parv_offsets["sep_ac"]] if len(row) > col_start - 1 + parv_offsets["sep_ac"] else None)
+        gen_tit = parse_number(row[col_start - 1 + parv_offsets["general_tit"]] if len(row) > col_start - 1 + parv_offsets["general_tit"] else None)
+        gen_ac = parse_number(row[col_start - 1 + parv_offsets["general_ac"]] if len(row) > col_start - 1 + parv_offsets["general_ac"] else None)
+        total_horas = parse_number(row[col_start - 1 + parv_offsets["total"]] if len(row) > col_start - 1 + parv_offsets["total"] else None)
+
+        total_titular = sum(v or 0 for v in (pie_tit, sep_tit, gen_tit))
+        total_a_contrata = sum(v or 0 for v in (pie_ac, sep_ac, gen_ac))
+
+        total_calculado = total_titular + total_a_contrata
+        discrepancia = safe_int(total_horas) != total_calculado
+        funcion_pie = calcular_funcion_pie({
+            "pie_tit_basica": pie_tit, "pie_ac_basica": pie_ac,
+            "pie_tit_media": None, "pie_ac_media": None,
+        })
+
+        # Extraer columnas de gestión
+        gestion: Dict[str, str] = {}
+        for key, col_num in gestion_cols.items():
+            col_idx = col_num - 1
+            val = row[col_idx] if len(row) > col_idx and row[col_idx] is not None else None
+            if key == "horas_2025":
+                gestion[key] = safe_int(parse_number(val))
+            else:
+                gestion[key] = str(val).strip() if val is not None else ""
+
+        records.append([
+            rut,
+            nombre,
+            establecimiento,
+            tipo_funcion,
+            safe_int(pie_tit),        # pie_tit_basica
+            safe_int(pie_ac),         # pie_ac_basica
+            safe_int(sep_tit),        # sep_tit_basica
+            safe_int(sep_ac),         # sep_ac_basica
+            safe_int(gen_tit),        # general_tit_basica
+            safe_int(gen_ac),         # general_ac_basica
+            0,                        # pie_tit_media
+            0,                        # pie_ac_media
+            0,                        # sep_tit_media
+            0,                        # sep_ac_media
+            0,                        # general_tit_media
+            0,                        # general_ac_media
+            safe_int(total_titular),
+            safe_int(total_a_contrata),
+            safe_int(total_horas),
+            "Enseñanza Básica",       # modalidad fija para parvularia
+            funcion_pie,
+            discrepancia,
+            gestion.get("estado_anio_2026", ""),
+            gestion.get("verificacion", ""),
+            gestion.get("observaciones_comision", ""),
+            gestion.get("establecimiento_destinacion", ""),
+            gestion.get("propuesta_proveer_cargo", ""),
+            gestion.get("horas_2025", 0),
+            gestion.get("establecimiento_origen", ""),
+        ])
+
+    return records
+
+
+def establecimiento_from_path(file_path: Path) -> str:
+    """Deriva el nombre del establecimiento desde el nombre de la carpeta contenedora.
+
+    Ejemplo: 'OCTAVIO_PALMA_DOTACIÓN' → 'Octavio Palma'
+    """
+    folder = file_path.parent.name
+    # Quitar sufijos conocidos
+    for suffix in ("_DOTACIÓN", "_DOTACION", "_DOT"):
+        if folder.upper().endswith(suffix.upper()):
+            folder = folder[:len(folder) - len(suffix)]
+            break
+    # Reemplazar guiones bajos por espacios y capitalizar
+    return folder.replace("_", " ").strip().title()
+
+
 def read_docentes(file_path: Path) -> List[List[object]]:
     """Extrae los registros de docentes de un archivo Excel."""
     wb = load_workbook(file_path, data_only=True, read_only=True)
@@ -259,6 +445,8 @@ def read_docentes(file_path: Path) -> List[List[object]]:
         return []
 
     establecimiento = get_establecimiento(wb)
+    if not establecimiento:
+        establecimiento = establecimiento_from_path(file_path)
 
     # Buscar dinámicamente dónde empiezan las columnas de horas
     col_start = find_hours_start_col(ws)
@@ -314,10 +502,6 @@ def read_docentes(file_path: Path) -> List[List[object]]:
         total_titular = sum(hours.get(k, 0) or 0 for k in tit_keys)
         total_a_contrata = sum(hours.get(k, 0) or 0 for k in ac_keys)
         total_horas = hours.get("total_horas")
-
-        # Saltar docentes sin horas asignadas
-        if (total_horas is None or total_horas <= 0) and total_titular == 0 and total_a_contrata == 0:
-            continue
 
         total_calculado = total_titular + total_a_contrata
         discrepancia = safe_int(total_horas) != total_calculado
@@ -405,11 +589,22 @@ def build_consolidado(project_root: Path, anio: int) -> Path:
     consolidated: List[List[object]] = []
     errores = 0
 
+    total_parvularia = 0
+
     for file_path in files:
         try:
             rows = read_docentes(file_path)
-            print(f"  {file_path.name}: {len(rows)} docentes")
+            # Leer parvularia del mismo archivo
+            wb_parv = load_workbook(file_path, data_only=True, read_only=True)
+            establecimiento = get_establecimiento(wb_parv)
+            wb_parv.close()
+            rows_parv = read_parvularia(file_path, establecimiento)
+            total_parv = len(rows_parv)
+            total_parvularia += total_parv
+            parv_info = f" + {total_parv} parvularia" if total_parv > 0 else ""
+            print(f"  {file_path.name}: {len(rows)} docentes{parv_info}")
             consolidated.extend(rows)
+            consolidated.extend(rows_parv)
         except Exception as exc:
             print(f"  ERROR en {file_path.name}: {exc}", file=sys.stderr)
             errores += 1
@@ -425,7 +620,9 @@ def build_consolidado(project_root: Path, anio: int) -> Path:
         ws.append(row)
     wb.save(out_path)
 
-    print(f"\nTotal: {len(consolidated)} docentes consolidados ({errores} archivos con error)")
+    print(f"\nTotal: {len(consolidated)} registros consolidados "
+          f"({len(consolidated) - total_parvularia} docentes + {total_parvularia} parvularia, "
+          f"{errores} archivos con error)")
     return out_path
 
 
