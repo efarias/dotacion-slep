@@ -85,20 +85,43 @@ sync_folder() {
         filter_args=(--filter-from "$FILTER_RULES")
     fi
 
+    # Marcar posición en el log antes del sync para extraer cambios después
+    local log_start
+    log_start=$(wc -l < "$LOG_FILE" 2>/dev/null || echo 0)
+
     rclone sync \
         "${remote_path}" \
         "${local_path}" \
         --progress \
         --stats 5s \
         --log-file="${LOG_FILE}" \
-        --log-level INFO \
-        --checksum \
+        --log-level DEBUG \
+        --use-server-modtime \
         --track-renames \
         --delete-during \
         "${filter_args[@]}"
 
     if [ $? -eq 0 ]; then
-        echo -e "${GREEN}✓ Completado${NC}"
+        # Extraer archivos copiados/eliminados/movidos del log
+        local updated_files
+        updated_files=$(tail -n +"$((log_start + 1))" "$LOG_FILE" \
+            | grep -iE "(Copied|Deleted|Moved \(server-side\))" \
+            | grep -vE "(directory|Skipped)" \
+            | sed 's/.*INFO  : //' \
+            | sed 's/.*NOTICE: //' \
+            || true)
+
+        if [ -n "$updated_files" ]; then
+            local count
+            count=$(echo "$updated_files" | wc -l)
+            echo -e "${GREEN}✓ Completado — ${count} archivo(s) actualizado(s):${NC}"
+            echo "$updated_files" | while IFS= read -r line; do
+                echo -e "  ${YELLOW}→${NC} $line"
+            done
+        else
+            echo -e "${GREEN}✓ Completado — sin cambios${NC}"
+        fi
+
         log "✓ $description sincronizado exitosamente"
 
         # Estadísticas

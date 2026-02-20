@@ -28,7 +28,7 @@ SHEET_RESUMEN = "1.Resumen 2025"
 OUTPUT_PATTERN = "CONSOLIDADO_DOCENTES_{anio}.xlsx"
 
 # Cada docente ocupa 10 filas; los datos están en la primera fila del bloque.
-FIRST_ROW = 10
+# La fila de inicio se detecta dinámicamente (puede ser 10 u 11 según el archivo).
 ROW_STRIDE = 10
 
 # Columnas de identificación (1-indexed)
@@ -56,6 +56,18 @@ HOUR_OFFSETS = {
     "total_horas":        12,
 }
 
+# Columnas de gestión buscadas dinámicamente en fila 8 por texto normalizado.
+# Clave: nombre snake_case para el consolidado. Valor: texto a buscar (normalizado).
+GESTION_COLUMNS = {
+    "estado_anio_2026":              "estado ano 2026",
+    "verificacion":                  "verificacion",
+    "observaciones_comision":        "observaciones comision",
+    "establecimiento_destinacion":   "establecimiento de destinacion",
+    "propuesta_proveer_cargo":       "propuesta para proveer",
+    "horas_2025":                    "horas 2025",
+    "establecimiento_origen":        "establecimiento origen",
+}
+
 HEADERS = [
     "rut",
     "nombre",
@@ -79,6 +91,13 @@ HEADERS = [
     "modalidad",
     "funcion_pie",
     "discrepancia",
+    "estado_anio_2026",
+    "verificacion",
+    "observaciones_comision",
+    "establecimiento_destinacion",
+    "propuesta_proveer_cargo",
+    "horas_2025",
+    "establecimiento_origen",
 ]
 
 
@@ -137,6 +156,42 @@ def find_docentes_sheet(wb):
         if name in wb.sheetnames:
             return wb[name], name
     return None, None
+
+
+def find_gestion_columns(ws) -> Dict[str, int]:
+    """Busca dinámicamente las columnas de gestión en fila 8 por texto normalizado.
+
+    Retorna dict {nombre_snake_case: col_number_1indexed}.
+    Para 'horas_2025' toma la última coincidencia (la del bloque de decisiones,
+    no la de TOTAL horas 2025 en columna T).
+    """
+    row8 = list(ws.iter_rows(min_row=8, max_row=8, min_col=1, values_only=True))[0]
+    found: Dict[str, int] = {}
+    for idx, value in enumerate(row8):
+        normalized = normalize_text(value)
+        if not normalized:
+            continue
+        for key, search_text in GESTION_COLUMNS.items():
+            if search_text in normalized:
+                # Para horas_2025 siempre sobreescribimos para quedarnos con la última
+                if key == "horas_2025" or key not in found:
+                    found[key] = idx + 1  # 1-indexed
+    return found
+
+
+def find_first_data_row(ws) -> int:
+    """Detecta la primera fila con datos de docentes (RUT en columna B).
+
+    Busca entre las filas 10 y 12 la primera que tenga un valor numérico
+    en columna B (RUT), para distinguir encabezados de datos.
+    """
+    for row_num in (10, 11, 12):
+        value = ws.cell(row=row_num, column=COL_RUT).value
+        if value is not None:
+            rut = clean_rut(value)
+            if rut and any(c.isdigit() for c in rut):
+                return row_num
+    return 10  # fallback
 
 
 def find_hours_start_col(ws) -> Optional[int]:
@@ -213,10 +268,18 @@ def read_docentes(file_path: Path) -> List[List[object]]:
               file=sys.stderr)
         return []
 
-    # Leer todas las filas necesarias de una vez
-    max_col = col_start + max(HOUR_OFFSETS.values())
+    # Detectar primera fila de datos
+    first_row = find_first_data_row(ws)
+
+    # Buscar columnas de gestión (estado, verificación, etc.)
+    gestion_cols = find_gestion_columns(ws)
+
+    # Leer todas las filas hasta la última columna relevante
+    max_col_hours = col_start + max(HOUR_OFFSETS.values())
+    max_col_gestion = max(gestion_cols.values()) if gestion_cols else 0
+    max_col = max(max_col_hours, max_col_gestion)
     all_rows = list(ws.iter_rows(
-        min_row=FIRST_ROW, max_row=ws.max_row,
+        min_row=first_row, max_row=ws.max_row,
         min_col=1, max_col=max_col,
         values_only=True,
     ))
@@ -261,6 +324,16 @@ def read_docentes(file_path: Path) -> List[List[object]]:
         modalidad = calcular_modalidad(hours)
         funcion_pie = calcular_funcion_pie(hours)
 
+        # Extraer columnas de gestión
+        gestion: Dict[str, str] = {}
+        for key, col_num in gestion_cols.items():
+            col_idx = col_num - 1  # 0-indexed
+            val = row[col_idx] if len(row) > col_idx and row[col_idx] is not None else None
+            if key == "horas_2025":
+                gestion[key] = safe_int(parse_number(val))
+            else:
+                gestion[key] = str(val).strip() if val is not None else ""
+
         records.append([
             rut,
             nombre,
@@ -284,6 +357,13 @@ def read_docentes(file_path: Path) -> List[List[object]]:
             modalidad,
             funcion_pie,
             discrepancia,
+            gestion.get("estado_anio_2026", ""),
+            gestion.get("verificacion", ""),
+            gestion.get("observaciones_comision", ""),
+            gestion.get("establecimiento_destinacion", ""),
+            gestion.get("propuesta_proveer_cargo", ""),
+            gestion.get("horas_2025", 0),
+            gestion.get("establecimiento_origen", ""),
         ])
 
     return records
