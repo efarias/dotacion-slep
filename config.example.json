@@ -81,6 +81,19 @@
     "tamaño_max_advertencia_mb": 500
   },
 
+  "resoluciones": {
+    "jobs": [
+      {
+        "id": "contrata_docente",
+        "excel_path": "./output/consolidados/CONSOLIDADO_DOCENTES_2026.xlsx",
+        "sheet_name": "consolidado_docentes",
+        "template_path": "./templates/contrata_docente.docx",
+        "filename_fields": ["rut", "nombre"],
+        "min_required_fields": ["rut", "nombre"]
+      }
+    ]
+  },
+
   "sync": {
     "remote_name": "gdrive_slep",
     "remote_path": "",
