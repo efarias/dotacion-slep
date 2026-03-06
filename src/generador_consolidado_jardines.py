@@ -188,7 +188,7 @@ def read_records(file_path: Path) -> List[List[object]]:
                 escalafon,
                 tipo,
                 int(total_horas) if total_horas.is_integer() else total_horas,
-                file_path.stem,
+                file_path.stem.replace("_", " ").title(),
             ]
         )
 
