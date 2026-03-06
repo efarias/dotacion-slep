@@ -1,456 +1,204 @@
-# Proyecto: Automatización Techo Horario SLEP Chinchorro
+# Automatización Dotación SLEP Chinchorro
 
-**Autor:** Eduardo Farías Reyes  
-**Institución:** SLEP Chinchorro (Servicio Local de Educación Pública Chinchorro)  
-**Región:** Arica y Parinacota, Chile
+Sistema de automatización para gestión de dotación de los 75 establecimientos
+educacionales del Servicio Local de Educación Pública de Chinchorro.
+Procesa planillas Excel sincronizadas desde Google Drive y genera consolidados
+y resoluciones administrativas por categoría de personal.
 
----
-
-## 📋 Descripción
-
-Sistema de automatización para el procesamiento del **techo horario** (hourly ceiling) de los 75 establecimientos educacionales del SLEP Chinchorro. El proyecto automatiza:
-
-- ✅ Consolidación de planillas Excel por establecimiento
-- ✅ Generación automática de resoluciones administrativas (contratos/despidos)
-- ✅ Validación de datos (RUT, horas, campos obligatorios)
-- ✅ Reportes y anexos documentales
-
-### Categorías de funcionarios procesadas:
-1. **Docentes** - Profesores y educadores
-2. **Asistentes de la Educación** - Personal de apoyo educativo
-3. **Personal JUNJI** - Educadoras y técnicos de educación parvularia
+**Autor:** Eduardo Farías Reyes — SLEP Chinchorro, Arica y Parinacota
 
 ---
 
-## 🚀 Inicio Rápido
-
-### 1. Clonar el repositorio
+## Inicio rápido
 
 ```bash
-git clone https://github.com/tu-usuario/techo-horario-slep.git
-cd techo-horario-slep
-```
-
-### 2. Configurar entorno Python
-
-```bash
-# Crear entorno virtual
-python3 -m venv venv
-
-# Activar entorno (Linux/macOS)
-source venv/bin/activate
-
-# Activar entorno (Windows)
-venv\Scripts\activate
-
-# Instalar dependencias
+# 1. Entorno Python
+python3 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
-```
 
-### 3. Configurar archivos
+# 2. Configuración
+cp config.example.json config.json   # editar rutas
 
-```bash
-# Copiar configuración de ejemplo
-cp config.example.json config.json
+# 3. Crear carpetas
+python3 setup_project.py
 
-# Editar config.json con tus rutas locales
-nano config.json  # o tu editor preferido
-```
+# 4. Verificar dependencias
+bash src/utils/check_rclone_setup.sh
+python3 check_project.py
 
-### 4. Crear estructura de carpetas
-
-```bash
-# Ejecutar script de inicialización
-python setup_project.py
-```
-
-Esto creará:
-```
-techo-horario-slep/
-├── data/              # Planillas Excel (NO versionado)
-├── output/            # Archivos generados (NO versionado)
-├── backups/           # Respaldos automáticos (NO versionado)
-├── logs/              # Archivos de log (NO versionado)
-└── templates/         # Plantillas DOCX (SÍ versionado)
+# 5. Interfaz principal
+python3 src/genres.py
 ```
 
 ---
 
-## 📁 Estructura del Proyecto
+## Flujo de trabajo
 
 ```
-techo-horario-slep/
+Google Drive (gdrive_slep:)
+    │  rclone sync
+    ▼
+data/
+├── establecimientos/     ← planillas *_DOTACIÓN por establecimiento
+├── jardines/             ← JARDINES INFANTILES SLEPCH
+├── rurales_unidocente/   ← RURALES UNIDOCENTES
+└── maestros/             ← ARCHIVOS MAESTROS
+    │  scripts de consolidación
+    ▼
+output/consolidados/
+    CONSOLIDADO_DOCENTES_2026.xlsx
+    CONSOLIDADO_ASISTENTES_2026.xlsx
+    CONSOLIDADO_JARDINES_2026.xlsx
+    │  generar_resoluciones.py
+    ▼
+output/resoluciones/contratos/
+    {job}/{establecimiento}/docx/*.docx
+    {job}/{establecimiento}/pdf/*.pdf
+```
+
+---
+
+## Estado de implementación
+
+| Componente | Script | Estado |
+|---|---|---|
+| Interfaz TUI (`genres`) | `src/genres.py` | Funcional |
+| Sync Google Drive | `src/utils/sync_drive_to_local.sh` | Completo |
+| Consolidado jardines | `src/generador_consolidado_jardines.py` | Completo |
+| Consolidado docentes | `src/generador_consolidado_docentes.py` | Completo |
+| Consolidado asistentes | `src/generador_consolidado_asistentes.py` | Completo |
+| Resoluciones docentes | `src/generar_resoluciones.py` job `contrata_docente` | Completo |
+| Resoluciones asistentes | `src/generar_resoluciones.py` job `anexo_asistente` | Completo |
+| Backup de datos | `src/utils/backup_data.py` | Completo |
+| Validaciones (RUT, horas) | `src/validaciones.py` | Pendiente |
+
+---
+
+## Estructura del proyecto
+
+```
+dotacion-slep/
+├── src/                                   # Código fuente (versionado)
+│   ├── genres.py                          # Interfaz TUI principal
+│   ├── generador_consolidado_docentes.py
+│   ├── generador_consolidado_asistentes.py
+│   ├── generador_consolidado_jardines.py
+│   ├── utils_consolidado.py               # Utilidades compartidas
+│   ├── generar_resoluciones.py
+│   └── utils/
+│       ├── sync_drive_to_local.sh
+│       ├── sync_drive_auto.sh
+│       ├── prueba_sync.sh
+│       ├── backup_data.py
+│       ├── check_rclone_setup.sh
+│       └── filter-rules.txt
 │
-├── src/                              # Código fuente (VERSIONADO)
-│   ├── consolidar_docentes.py
-│   ├── consolidar_asistentes.py
-│   ├── consolidar_junji.py
-│   ├── utils/
-│   │   ├── validaciones.py
-│   │   ├── generador_resoluciones.py
-│   │   └── logger.py
-│   └── main.py
+├── templates/                             # Plantillas DOCX (versionado)
+│   ├── contrata_docente.docx              # Job: contrata_docente
+│   ├── anexo_asistente.docx              # Job: anexo_asistente
+│   └── REX_ASISTENTES_Formato 2026.docx  # Plantilla original (referencia)
 │
-├── templates/                        # Plantillas DOCX (VERSIONADO)
-│   ├── resolucion_contrato.docx
-│   ├── resolucion_despido.docx
-│   └── anexo_base.docx
+├── docs/                                  # Documentación (versionado)
+│   ├── README.md                          # Este archivo
+│   ├── SCRIPTS.md                         # Referencia de scripts
+│   ├── CONSOLIDADOS.md                    # Lógica de consolidados
+│   ├── RESOLUCIONES.md                    # Referencia generar_resoluciones.py
+│   ├── ARQUITECTURA.md                    # Diseño del sistema
+│   ├── GUIA_SINCRONIZACION_DRIVE.md       # Configuración rclone
+│   └── genres_tui_SPECS.md                # Especificaciones TUI
 │
-├── data/                             # Datos sensibles (NO VERSIONADO)
-│   └── establecimientos/
-│       ├── escuela_01/
-│       │   ├── planilla_docentes.xlsx
-│       │   ├── planilla_asistentes.xlsx
-│       │   └── planilla_junji.xlsx
-│       └── liceo_02/
-│           └── ...
+├── data/                                  # Datos sincronizados (NO versionado)
+│   ├── establecimientos/
+│   ├── jardines/
+│   ├── rurales_unidocente/
+│   └── maestros/
 │
-├── output/                           # Archivos generados (NO VERSIONADO)
+├── output/                                # Archivos generados (NO versionado)
 │   ├── consolidados/
-│   │   ├── consolidado_docentes_20260215.xlsx
-│   │   ├── consolidado_asistentes_20260215.xlsx
-│   │   └── consolidado_junji_20260215.xlsx
 │   └── resoluciones/
-│       ├── contratos/
-│       └── despidos/
 │
-├── backups/                          # Respaldos (NO VERSIONADO)
-├── logs/                             # Logs de ejecución (NO VERSIONADO)
-│
-├── backup_data.py                    # Script de backup (VERSIONADO)
-├── config.example.json               # Ejemplo de configuración (VERSIONADO)
-├── config.json                       # Tu configuración local (NO VERSIONADO)
-├── requirements.txt                  # Dependencias Python (VERSIONADO)
-├── .gitignore                        # Reglas Git (VERSIONADO)
-└── README.md                         # Este archivo (VERSIONADO)
+├── config.json                            # Configuración local (NO versionado)
+├── config.example.json                    # Ejemplo de configuración (versionado)
+└── requirements.txt
 ```
 
 ---
 
-## 🔧 Uso de Scripts
+## Comandos frecuentes
 
-### Consolidar Docentes
+### Sincronización
 
 ```bash
-python src/consolidar_docentes.py
+# Menú interactivo (con dry-run + confirmación)
+bash src/utils/sync_drive_to_local.sh
+
+# Categoría directa
+bash src/utils/sync_drive_to_local.sh establecimientos
+bash src/utils/sync_drive_to_local.sh todo
+
+# Prueba con un establecimiento
+bash src/utils/prueba_sync.sh
 ```
 
-**Output:**
-- `output/consolidados/consolidado_docentes_YYYYMMDD.xlsx`
-- `output/resoluciones/contratos/docentes/` (múltiples archivos DOCX)
-- `output/resoluciones/despidos/docentes/` (múltiples archivos DOCX)
-
-### Consolidar Asistentes de la Educación
+### Consolidados
 
 ```bash
-python src/consolidar_asistentes.py
+python3 src/generador_consolidado_docentes.py --anio 2026
+python3 src/generador_consolidado_asistentes.py --anio 2026
+python3 src/generador_consolidado_jardines.py --anio 2026
 ```
 
-### Consolidar Personal JUNJI
+### Resoluciones
 
 ```bash
-python src/consolidar_junji.py
+# Ver cuántas filas se procesarían
+python3 src/generar_resoluciones.py --dry-run
+
+# Generar DOCX (sin PDF)
+python3 src/generar_resoluciones.py --pdf-backend none
+
+# Generar DOCX + PDF
+python3 src/generar_resoluciones.py
+
+# Solo un tipo
+python3 src/generar_resoluciones.py --job contrata_docente
+python3 src/generar_resoluciones.py --job anexo_asistente
+
+# Ver referencia completa
+# → docs/RESOLUCIONES.md
 ```
 
-### Procesar todas las categorías
+### Backup
 
 ```bash
-python src/main.py --all
+python3 src/utils/backup_data.py
+python3 src/utils/backup_data.py --compress
+python3 src/utils/backup_data.py --list
 ```
 
 ---
 
-## 💾 Sistema de Backup
+## Seguridad y versionado
 
-### Realizar backup manual
+**NO se versiona:**  `data/`, `output/`, `backups/`, `logs/`, `config.json`, `*.xlsx`
 
-```bash
-# Backup simple (copia carpetas)
-python backup_data.py
+**SÍ se versiona:** scripts, templates DOCX, documentación, `config.example.json`
 
-# Backup comprimido en ZIP
-python backup_data.py --compress
-
-# Backup con retención de 60 días
-python backup_data.py --keep-days 60
-
-# Backup comprimido con retención personalizada
-python backup_data.py --compress --keep-days 90
-```
-
-### Listar backups existentes
+Para verificar que no se estén commiteando datos sensibles:
 
 ```bash
-python backup_data.py --list
-```
-
-**Output ejemplo:**
-```
-================================================================================
-Backups disponibles (5):
-================================================================================
-backup_techo_horario_20260215_143022      | ZIP      |    187.45 MB | 2026-02-15 14:30
-backup_techo_horario_20260210_091500      | Carpeta  |    203.12 MB | 2026-02-10 09:15
-backup_techo_horario_20260205_160032      | ZIP      |    185.67 MB | 2026-02-05 16:00
-...
-```
-
-### Configurar backup automático
-
-#### Linux/macOS con cron
-
-```bash
-# Editar crontab
-crontab -e
-
-# Agregar línea para backup diario a las 02:00 AM
-0 2 * * * cd /ruta/proyecto && /ruta/proyecto/venv/bin/python backup_data.py --compress
-```
-
-#### Windows con Task Scheduler
-
-1. Abrir "Programador de tareas"
-2. Crear tarea básica
-3. Acción: Iniciar programa
-4. Programa: `C:\ruta\proyecto\venv\Scripts\python.exe`
-5. Argumentos: `C:\ruta\proyecto\backup_data.py --compress`
-6. Configurar horario (ej: diario a las 02:00 AM)
-
----
-
-## 🔐 Gestión de Versionado con Git
-
-### Configuración inicial
-
-El archivo `.gitignore` está configurado para **NO versionar**:
-- ❌ Planillas Excel con datos personales
-- ❌ Archivos generados (consolidados, resoluciones)
-- ❌ Backups
-- ❌ Logs
-- ❌ Configuración local (`config.json`)
-
-Y **SÍ versionar**:
-- ✅ Scripts Python (`src/`)
-- ✅ Plantillas DOCX (`templates/`)
-- ✅ Documentación (README, etc.)
-- ✅ Configuración de ejemplo (`config.example.json`)
-
-### Workflow recomendado
-
-```bash
-# 1. Verificar estado antes de commit
-git status
-
-# 2. Agregar solo archivos de código
-git add src/ templates/ README.md requirements.txt
-
-# 3. Verificar que NO se incluyan datos sensibles
-git status
-# NO debe aparecer: data/, *.xlsx, output/, backups/
-
-# 4. Hacer commit
-git commit -m "feat: Implementar consolidación de asistentes de educación"
-
-# 5. Push a repositorio privado
-git push origin main
-```
-
-### Verificación de seguridad
-
-```bash
-# Ver qué archivos están siendo rastreados
-git ls-files
-
-# Buscar archivos Excel accidentalmente trackeados
-git ls-files | grep -E '\.(xlsx|xls)$'
-
-# Si encuentra alguno, eliminarlo del tracking
-git rm --cached ruta/archivo.xlsx
-git commit -m "Remove sensitive data from tracking"
+git ls-files | grep -E '\.(xlsx|xls)$'  # debe estar vacío
 ```
 
 ---
 
-## 📊 Validaciones Implementadas
+## Documentación
 
-El sistema incluye validaciones automáticas:
-
-1. **Validación de RUT chileno**
-   - Formato correcto (XX.XXX.XXX-X)
-   - Dígito verificador válido
-   - Sin duplicados (configurable)
-
-2. **Validación de horas**
-   - Horas dentro de rangos permitidos (0-44)
-   - Sin valores negativos
-   - Detección de inconsistencias
-
-3. **Validación de campos obligatorios**
-   - Nombre completo
-   - RUT
-   - Establecimiento
-   - Categoría/especialidad
-
-4. **Validación de integridad**
-   - Archivos Excel bien formados
-   - Hojas con nombres esperados
-   - Columnas requeridas presentes
-
----
-
-## 🐛 Troubleshooting
-
-### Error: "No se encontraron carpetas para respaldar"
-
-**Solución:** Verifica que exista la carpeta `data/` con planillas Excel.
-
-```bash
-ls -la data/
-# Debe mostrar carpetas de establecimientos
-```
-
-### Error: "ModuleNotFoundError: No module named 'pandas'"
-
-**Solución:** Instala las dependencias.
-
-```bash
-pip install -r requirements.txt
-```
-
-### Error: "Permission denied" al ejecutar backup
-
-**Solución Linux/macOS:**
-```bash
-chmod +x backup_data.py
-```
-
-### Las planillas Excel no se procesan correctamente
-
-**Verificaciones:**
-1. Nombres de hojas Excel coinciden con `config.json`
-2. Columnas requeridas están presentes
-3. No hay celdas combinadas (merged cells) problemáticas
-4. Formato de RUT es consistente
-
-### Git está intentando versionar archivos Excel
-
-**Solución:**
-```bash
-# Eliminar del tracking SIN borrar el archivo
-git rm --cached data/planillas/*.xlsx
-
-# Verificar que .gitignore incluye *.xlsx
-cat .gitignore | grep xlsx
-
-# Agregar si falta
-echo "*.xlsx" >> .gitignore
-git add .gitignore
-git commit -m "fix: Ignore Excel files"
-```
-
----
-
-## 📚 Dependencias
-
-**requirements.txt:**
-```
-pandas>=2.0.0
-openpyxl>=3.1.0
-python-docx>=0.8.11
-reportlab>=4.0.0
-rut-chile>=1.0.0
-python-dateutil>=2.8.2
-```
-
-Para instalar:
-```bash
-pip install -r requirements.txt
-```
-
----
-
-## 🔄 Roadmap
-
-### Fase 1: Implementación Core ✅
-- [x] Script de consolidación docentes
-- [ ] Script de consolidación asistentes
-- [ ] Completar script JUNJI (75% → 100%)
-
-### Fase 2: Integración 🔄
-- [ ] Script maestro unificado
-- [ ] CLI interactivo
-- [ ] Validaciones robustas
-
-### Fase 3: Automatización ⏳
-- [ ] Backup automático programado
-- [ ] Notificaciones por email
-- [ ] Dashboard de métricas
-
-### Fase 4: Migración a Odoo ⏳
-- [ ] Módulo Odoo 18 CE personalizado
-- [ ] Interfaz web para UATP
-- [ ] Integración con sistema de contratos existente
-
----
-
-## 👨‍💻 Desarrollo con IA
-
-Este proyecto utiliza **agentes de IA** para acelerar el desarrollo:
-
-- **Claude Code CLI:** Desarrollo asistido de scripts Python
-- **GitHub Copilot:** Autocompletado de código
-- **Claude.ai:** Diseño de arquitectura y debugging
-
-### Comandos útiles con Claude Code
-
-```bash
-# Generar script nuevo
-claude-code "Crear script para validar RUT chileno"
-
-# Refactorizar código existente
-claude-code "Refactorizar consolidar_junji.py usando pandas"
-
-# Debugging
-claude-code "Debuggear error en línea 45 de validaciones.py"
-```
-
----
-
-## 🤝 Contribuciones
-
-Este es un proyecto interno del SLEP Chinchorro. Para cambios o mejoras:
-
-1. Crear feature branch: `git checkout -b feature/nueva-funcionalidad`
-2. Hacer commits descriptivos
-3. Crear Pull Request con descripción detallada
-4. Solicitar revisión de código
-
----
-
-## 📄 Licencia
-
-Proyecto de uso interno - SLEP Chinchorro  
-No distribuir fuera de la institución sin autorización.
-
----
-
-## 📞 Contacto
-
-**Eduardo Farías Reyes**  
-Technical IT Specialist - SLEP Chinchorro  
-Email: [tu-email]@slepChinchorro.cl  
-LinkedIn: [linkedin.com/in/efariasr](https://linkedin.com/in/efariasr)
-
----
-
-## 📝 Notas Importantes
-
-⚠️ **SEGURIDAD:** Este repositorio contiene código, NO datos. Las planillas Excel con información personal NUNCA deben commitearse a Git.
-
-⚠️ **BACKUPS:** Configura backups automáticos en almacenamiento institucional seguro (SharePoint/Google Drive SLEP).
-
-⚠️ **VALIDACIÓN:** Siempre valida los consolidados generados con la UATP antes de generar resoluciones oficiales.
-
----
-
-**Última actualización:** 15 de febrero de 2026
+| Documento | Contenido |
+|-----------|-----------|
+| [`SCRIPTS.md`](SCRIPTS.md) | Referencia de todos los scripts con uso y opciones |
+| [`CONSOLIDADOS.md`](CONSOLIDADOS.md) | Lógica de negocio y estructura de los consolidados |
+| [`RESOLUCIONES.md`](RESOLUCIONES.md) | Referencia completa de `generar_resoluciones.py` |
+| [`ARQUITECTURA.md`](ARQUITECTURA.md) | Diseño del sistema, flujo y configuración |
+| [`GUIA_SINCRONIZACION_DRIVE.md`](GUIA_SINCRONIZACION_DRIVE.md) | Configuración de rclone + Google Drive |
+| [`genres_tui_SPECS.md`](genres_tui_SPECS.md) | Especificaciones de la interfaz TUI |

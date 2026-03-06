@@ -47,11 +47,33 @@ bash src/utils/sync_drive_auto.sh
 ### Generación de consolidados
 
 ```bash
-# Jardines infantiles (IMPLEMENTADO)
+python3 src/generador_consolidado_docentes.py --anio 2026
+# Output: output/consolidados/CONSOLIDADO_DOCENTES_2026.xlsx
+
+python3 src/generador_consolidado_asistentes.py --anio 2026
+# Output: output/consolidados/CONSOLIDADO_ASISTENTES_2026.xlsx
+
 python3 src/generador_consolidado_jardines.py --anio 2026
 # Output: output/consolidados/CONSOLIDADO_JARDINES_2026.xlsx
+```
 
-# Docentes y asistentes de establecimientos (TODO - ver docs/CONSOLIDADOS.md)
+### Generación de resoluciones
+
+```bash
+# Ver qué se generaría (sin escribir nada)
+python3 src/generar_resoluciones.py --dry-run
+
+# Generar DOCX (sin PDF)
+python3 src/generar_resoluciones.py --pdf-backend none
+
+# Generar DOCX + PDF
+python3 src/generar_resoluciones.py
+
+# Job específico
+python3 src/generar_resoluciones.py --job contrata_docente --pdf-backend none
+python3 src/generar_resoluciones.py --job anexo_asistente --pdf-backend none
+
+# Ver docs/RESOLUCIONES.md para referencia completa de opciones
 ```
 
 ### Backup de datos
@@ -117,15 +139,18 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 ## Estado de implementación
 
-| Componente | Estado |
-|---|---|
-| Sync Google Drive (bash) | Completo |
-| Consolidado jardines (`src/generador_consolidado_jardines.py`) | Completo |
-| Consolidado docentes establecimientos | TODO |
-| Consolidado asistentes de la educación | TODO |
-| Módulo `validaciones.py` (RUT, horas) | Esqueleto (sin implementar) |
+| Componente | Script | Estado |
+|---|---|---|
+| Sync Google Drive | `src/utils/sync_drive_to_local.sh` | Completo |
+| Interfaz TUI (`genres`) | `src/genres.py` | Funcional |
+| Consolidado jardines | `src/generador_consolidado_jardines.py` | Completo |
+| Consolidado docentes | `src/generador_consolidado_docentes.py` | Completo |
+| Consolidado asistentes | `src/generador_consolidado_asistentes.py` | Completo |
+| Resoluciones docentes | `src/generar_resoluciones.py` job `contrata_docente` | Completo |
+| Resoluciones asistentes | `src/generar_resoluciones.py` job `anexo_asistente` | Completo |
+| Módulo `validaciones.py` (RUT, horas) | — | Pendiente |
 
-Ver `docs/CONSOLIDADOS.md` para lógica de negocio de los consolidados pendientes (columnas clave: `CU`=horas, `DC`=estado 2026, `DD`=verificación).
+Ver `docs/CONSOLIDADOS.md` para lógica de los consolidados y `docs/RESOLUCIONES.md` para referencia del generador de resoluciones.
 
 ## Lo que NO se versiona
 

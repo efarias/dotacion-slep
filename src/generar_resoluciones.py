@@ -144,7 +144,7 @@ def _parse_numeric(v: Any) -> Optional[float]:
         return None
 
 
-def _load_config(config_path: Path) -> Tuple[Path, Path, Path, List[Job]]:
+def _load_config(config_path: Path) -> Tuple[Path, Path, List[Job]]:
     """Load config from project config.json, reading the 'resoluciones' section."""
     cfg = json.loads(config_path.read_text(encoding="utf-8"))
     base = config_path.parent
@@ -152,8 +152,7 @@ def _load_config(config_path: Path) -> Tuple[Path, Path, Path, List[Job]]:
     rutas = cfg.get("rutas", {})
     resoluciones_dir = base / rutas.get("resoluciones", "output/resoluciones")
     logs_dir = base / rutas.get("logs", "logs")
-    docx_dir = resoluciones_dir / "contratos" / "docx"
-    pdf_dir = resoluciones_dir / "contratos" / "pdf"
+    contracts_dir = resoluciones_dir / "contratos"
 
     res_cfg = cfg.get("resoluciones", {})
     jobs: List[Job] = []
@@ -169,7 +168,7 @@ def _load_config(config_path: Path) -> Tuple[Path, Path, Path, List[Job]]:
             )
         )
 
-    return docx_dir, pdf_dir, logs_dir, jobs
+    return contracts_dir, logs_dir, jobs
 
 
 def _resolve_config_path(config_arg: Optional[str]) -> Path:
@@ -370,6 +369,48 @@ def _build_replacements(placeholders: Iterable[str], row_map: Dict[str, Any]) ->
 def _is_field_positive(replacements: Dict[str, str], field: str) -> bool:
     v = _parse_numeric(replacements.get(field))
     return v is not None and v > 0
+
+
+# Columns used to compute tipo_subvencion for job anexos_asistentes
+_PIE_COLS = [
+    "pie_ind_basica", "pie_pf_basica", "pie_ind_media", "pie_pf_media",
+]
+_SEP_COLS = [
+    "sep_ind_basica", "sep_pf_basica", "sep_ind_media", "sep_pf_media",
+]
+_GENERAL_COLS = [
+    "general_ind_basica", "general_pf_basica", "general_ind_media", "general_pf_media",
+]
+
+
+def _compute_tipo_subvencion(row_map: Dict[str, Any]) -> str:
+    """Determina el tipo de subvención dominante para el job anexos_asistentes.
+
+    Suma las horas por fuente (PIE / SEP / General) y retorna el nombre de la
+    fuente con mayor total.  Empates: PIE > SEP > General.
+    """
+    def _sum(cols: List[str]) -> float:
+        return sum((_parse_numeric(row_map.get(c)) or 0.0) for c in cols)
+
+    pie = _sum(_PIE_COLS)
+    sep = _sum(_SEP_COLS)
+    general = _sum(_GENERAL_COLS)
+
+    if pie >= sep and pie >= general and pie > 0:
+        return "Subvención PIE"
+    if sep >= general and sep > 0:
+        return "Subvención SEP"
+    if general > 0:
+        return "Subvención Normal"
+    return ""
+
+
+# Jobs that require computed fields injected into row_map before replacement.
+# These fields are not columns in the Excel; they are derived at generation time.
+_COMPUTED_FIELDS_JOBS = {"anexos_asistentes"}
+_COMPUTED_FIELDS_BY_JOB: Dict[str, set] = {
+    "anexos_asistentes": {"tipo_subvencion"},
+}
 
 
 # Pairs of fields that share a table cell (basica on top, media on bottom)
@@ -597,6 +638,27 @@ def _pandoc_convert_to_pdf(docx_path: Path, out_pdf_path: Path, timeout_s: int =
     return proc.returncode, proc.stdout
 
 
+def _print_progress(job_id: str, current: int, total: int, name: str, status: str = "") -> None:
+    """Print a progress bar on the current line (overwrites with \\r)."""
+    if total <= 0:
+        return
+    pct = current * 100 // total
+    bar_width = 20
+    filled = bar_width * current // total
+    bar = "\u2588" * filled + "\u2591" * (bar_width - filled)
+    # Truncate name to fit
+    name_trunc = name[:28] + "..." if len(name) > 31 else name
+    suffix = f" {status}" if status else ""
+    line = f"\r  [{job_id}] {current}/{total} ({pct:>3}%) {bar} {name_trunc}{suffix}"
+    # Pad to clear previous longer lines
+    print(f"{line:<100}", end="", flush=True)
+
+
+def _finish_progress() -> None:
+    """Move to next line after progress bar is done."""
+    print()
+
+
 def _is_row_effectively_empty(row_map: Dict[str, Any], placeholders: List[str], min_required: List[str]) -> bool:
     for f in min_required:
         if _format_cell(row_map.get(f)):
@@ -610,8 +672,7 @@ def _is_row_effectively_empty(row_map: Dict[str, Any], placeholders: List[str], 
 def clean_outputs(
     *,
     base_dir: Path,
-    docx_dir: Path,
-    pdf_dir: Path,
+    contracts_dir: Path,
     logs_dir: Path,
     jobs: List[Job],
     selected_job_ids: Optional[set[str]],
@@ -619,8 +680,7 @@ def clean_outputs(
     yes: bool,
 ) -> int:
     base_dir = base_dir.resolve()
-    docx_dir = docx_dir.resolve()
-    pdf_dir = pdf_dir.resolve()
+    contracts_dir = contracts_dir.resolve()
     logs_dir = logs_dir.resolve()
 
     job_ids = [j.id for j in jobs]
@@ -628,16 +688,42 @@ def clean_outputs(
         job_ids = [jid for jid in job_ids if jid in selected_job_ids]
 
     targets: List[Path] = []
-    if what in ("docx", "all"):
-        for jid in job_ids:
-            targets.append(docx_dir / jid)
-    if what in ("pdf", "all"):
-        for jid in job_ids:
-            targets.append(pdf_dir / jid)
-    if what in ("logs", "all"):
-        targets.append(logs_dir)
 
-    existing = [t for t in targets if t.exists()]
+    if what == "all":
+        if selected_job_ids:
+            # Con --job: borrar solo los directorios de los jobs seleccionados
+            for jid in job_ids:
+                targets.append(contracts_dir / jid)
+        else:
+            # Sin --job: borrar el directorio completo de contratos
+            targets.append(contracts_dir)
+    elif what == "logs":
+        targets.append(logs_dir)
+    else:
+        for jid in job_ids:
+            job_root = contracts_dir / jid
+            if what == "docx":
+                # Nuevo layout: contratos/<job>/<establecimiento>/docx
+                targets.extend(job_root.glob("*/docx"))
+                # Compatibilidad con layout antiguo: contratos/<job>/docx/<establecimiento>
+                targets.append(job_root / "docx")
+            if what == "pdf":
+                # Nuevo layout: contratos/<job>/<establecimiento>/pdf
+                targets.extend(job_root.glob("*/pdf"))
+                # Compatibilidad con layout antiguo: contratos/<job>/pdf/<establecimiento>
+                targets.append(job_root / "pdf")
+
+    existing: List[Path] = []
+    seen: set[Path] = set()
+    for t in targets:
+        if not t.exists():
+            continue
+        resolved = t.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        existing.append(t)
+
     if not existing:
         print("Nada que limpiar (no existen rutas objetivo).")
         return 0
@@ -651,11 +737,18 @@ def clean_outputs(
         print("No se borro nada. Re-ejecuta con --yes para confirmar.")
         return 0
 
+    # La safety guard usa contracts_dir o logs_dir como base mínima segura,
+    # nunca el project root, para evitar borrar archivos fuera de output/.
+    safe_bases = [contracts_dir, logs_dir]
     for t in existing:
+        safe_base = next((b for b in safe_bases if _safe_is_relative_to(t, b)), None)
+        if safe_base is None:
+            print(f"WARN: {t} fuera de directorios seguros, omitido.", file=sys.stderr)
+            continue
         if t.is_dir():
-            _safe_rmtree(t, base_dir)
+            _safe_rmtree(t, safe_base)
         else:
-            _safe_unlink(t, base_dir)
+            _safe_unlink(t, safe_base)
 
     print("Limpieza completada.")
     return 0
@@ -663,8 +756,7 @@ def clean_outputs(
 
 def run_job(
     job: Job,
-    docx_dir: Path,
-    pdf_dir: Path,
+    contracts_dir: Path,
     logs_dir: Path,
     dry_run: bool,
     limit: Optional[int],
@@ -683,7 +775,8 @@ def run_job(
         header_row = _find_header_row(ws)
         headers = _read_headers(ws, header_row)
 
-        missing_cols = [k for k in placeholders if k not in headers]
+        computed_fields = _COMPUTED_FIELDS_BY_JOB.get(job.id, set())
+        missing_cols = [k for k in placeholders if k not in headers and k not in computed_fields]
         if missing_cols:
             raise ValueError(
                 f"Faltan columnas en {job.excel_path.name} hoja {job.sheet_name}: {missing_cols}"
@@ -711,29 +804,40 @@ def run_job(
         if r1 > max_row:
             r1 = max_row
 
-        job_docx_root = docx_dir / job.id
-        job_pdf_root = pdf_dir / job.id
+        job_root = contracts_dir / job.id
 
-        produced = 0
+        # Pre-scan: count eligible rows for progress reporting
+        eligible_rows: List[int] = []
         for r in range(r0, r1 + 1):
             row_map = _row_values(ws, r, headers)
             if _is_row_effectively_empty(row_map, placeholders, job.min_required_fields):
                 continue
-
-            # Skip rows with no hours to contract
+            verificacion = _format_cell(row_map.get("verificacion")).strip()
+            if verificacion.lower() == "termino de contrata":
+                continue
             if TOTAL_HORAS_CONTRATA_FIELD in headers:
                 total_horas = _parse_numeric(row_map.get(TOTAL_HORAS_CONTRATA_FIELD))
                 if total_horas is None or total_horas <= 0:
                     continue
+            eligible_rows.append(r)
 
-            if limit is not None and produced >= limit:
-                break
+        if limit is not None:
+            eligible_rows = eligible_rows[:limit]
+
+        total_eligible = len(eligible_rows)
+        print(f"  [{job.id}] {total_eligible} filas elegibles")
+
+        produced = 0
+        for r in eligible_rows:
+            row_map = _row_values(ws, r, headers)
             produced += 1
+            nombre_display = _format_cell(row_map.get("nombre"))
+            _print_progress(job.id, produced, total_eligible, nombre_display)
 
             base = _build_output_basename(row_map, job.filename_fields, fallback=f"{job.id}_fila_{r}")
             establecimiento_dir = _build_establecimiento_dirname(row_map)
-            out_docx = job_docx_root / establecimiento_dir / f"{base}.docx"
-            out_pdf = job_pdf_root / establecimiento_dir / f"{base}.pdf"
+            out_docx = job_root / establecimiento_dir / "docx" / f"{base}.docx"
+            out_pdf = job_root / establecimiento_dir / "pdf" / f"{base}.pdf"
 
             if skip_existing and pdf_backend != "none" and out_pdf.exists():
                 report_rows.append(
@@ -778,6 +882,9 @@ def run_job(
                     out_pdf_u = out_pdf.with_name(out_docx_u.stem + ".pdf")
 
                 try:
+                    if job.id in _COMPUTED_FIELDS_JOBS:
+                        row_map = dict(row_map)
+                        row_map["tipo_subvencion"] = _compute_tipo_subvencion(row_map)
                     rep = _build_replacements(placeholders, row_map)
                     _docx_replace_to_file(job.template_path, out_docx_u, rep)
 
@@ -839,6 +946,9 @@ def run_job(
                         }
                     )
 
+        if total_eligible > 0:
+            _finish_progress()
+
     finally:
         wb.close()
 
@@ -871,11 +981,10 @@ def main(argv: List[str]) -> int:
     args = ap.parse_args(argv)
 
     config_path = _resolve_config_path(args.config)
-    docx_dir, pdf_dir, logs_dir, jobs = _load_config(config_path)
+    contracts_dir, logs_dir, jobs = _load_config(config_path)
     base_dir = config_path.parent
 
-    docx_dir.mkdir(parents=True, exist_ok=True)
-    pdf_dir.mkdir(parents=True, exist_ok=True)
+    contracts_dir.mkdir(parents=True, exist_ok=True)
     logs_dir.mkdir(parents=True, exist_ok=True)
 
     selected = {j for j in (args.job or [])}
@@ -888,8 +997,7 @@ def main(argv: List[str]) -> int:
     if args.clean:
         return clean_outputs(
             base_dir=base_dir,
-            docx_dir=docx_dir,
-            pdf_dir=pdf_dir,
+            contracts_dir=contracts_dir,
             logs_dir=logs_dir,
             jobs=jobs,
             selected_job_ids=selected or None,
@@ -923,8 +1031,7 @@ def main(argv: List[str]) -> int:
 
         run_job(
             job=job,
-            docx_dir=docx_dir,
-            pdf_dir=pdf_dir,
+            contracts_dir=contracts_dir,
             logs_dir=logs_dir,
             dry_run=bool(args.dry_run),
             limit=args.limit,
@@ -960,4 +1067,8 @@ def main(argv: List[str]) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main(sys.argv[1:]))
+    try:
+        raise SystemExit(main(sys.argv[1:]))
+    except KeyboardInterrupt:
+        print("\n\nInterrumpido por el usuario.")
+        raise SystemExit(130)

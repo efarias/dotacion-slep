@@ -2,11 +2,11 @@
 
 ## Estado Actual
 
-| Consolidado              | Script                                      | Estado        |
-|--------------------------|---------------------------------------------|---------------|
-| Jardines Infantiles      | `src/generador_consolidado_jardines.py`     | ✓ Implementado |
-| Docentes (establecimientos) | —                                        | TODO          |
-| Asistentes de la Educación  | —                                        | TODO          |
+| Consolidado              | Script                                          | Estado        |
+|--------------------------|-------------------------------------------------|---------------|
+| Jardines Infantiles      | `src/generador_consolidado_jardines.py`         | ✓ Implementado |
+| Docentes (establecimientos) | `src/generador_consolidado_docentes.py`      | ✓ Implementado |
+| Asistentes de la Educación  | `src/generador_consolidado_asistentes.py`    | ✓ Implementado |
 
 ---
 
@@ -62,13 +62,57 @@ rut | nombre | escalafon | tipo_contrato | total_horas_2025 | estado_2026 | veri
 
 ---
 
-## TODO: Consolidado de Asistentes de la Educación
+## Consolidado de Asistentes de la Educación
 
-La estructura y lógica de los asistentes está por definir. Probablemente comparte
-la misma planilla que los docentes en una hoja diferente, o tiene un archivo separado.
+**Funcionando.** Ver `src/generador_consolidado_asistentes.py`.
 
-> **Pendiente:** Inspeccionar un Excel de establecimiento real para determinar
-> en qué hoja están los asistentes y qué campos aplican.
+```bash
+python3 src/generador_consolidado_asistentes.py --anio 2026
+# Output: output/consolidados/CONSOLIDADO_ASISTENTES_2026.xlsx
+```
+
+### Fuente de datos
+
+Mismos archivos que docentes: `data/establecimientos/{NOMBRE_DOTACIÓN}/`.
+
+### Estructura de la hoja `5.Asistentes`
+
+- **Fila 5:** encabezados de sección (HORAS E. BÁSICA 2026, HORAS E. MEDIA 2026)
+- **Fila 6:** subsecciones (PIE, SEP, GENERAL) + columnas de gestión
+- **Fila 7:** subcolumnas (IND. = Indefinido, P/F = Plazo Fijo)
+- **Fila 8+:** datos, **una fila por persona** (sin stride)
+
+### Columnas de identificación
+
+| Columna | Campo | Notas |
+|---------|-------|-------|
+| B | RUT | mismo que docentes |
+| C | Nombre | mismo que docentes |
+| D | **Escalafón** | TECNICO, ADMINISTRATIVO, AUXILIAR, PROFESIONAL — campo exclusivo asistentes |
+| E | Función | cargo específico |
+
+### Columnas de horas 2026
+
+Inicio dinámico (detección en fila 5). Estructura fija a partir de esa columna:
+
+| Offset | Campo | Descripción |
+|--------|-------|-------------|
+| 0 | pie_ind_basica | PIE Indefinido Básica |
+| 1 | pie_pf_basica | PIE Plazo Fijo Básica |
+| 2 | sep_ind_basica | SEP Indefinido Básica |
+| 3 | sep_pf_basica | SEP Plazo Fijo Básica |
+| 4 | general_ind_basica | General Indefinido Básica |
+| 5 | general_pf_basica | General Plazo Fijo Básica |
+| 6–11 | (misma estructura para Media) | |
+| 12 | total_horas | TOTAL horas 2026 |
+
+### Diferencias clave vs docentes
+
+- **Sin stride:** 1 fila por persona (docentes usa 10 filas/persona)
+- **Nomenclatura:** IND./P/F en vez de Titular/A Contrata
+- **Campo nuevo:** escalafón (col D)
+- **Gestión en fila 6** (no fila 8 como docentes)
+- **"REUBICACIÓN"** en vez de "DESTINACION" (misma clave de salida: `establecimiento_destinacion`)
 
 ---
 
